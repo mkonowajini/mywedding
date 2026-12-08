@@ -1,3 +1,17 @@
+Ili kufanya website iwe **Interactive (Inayogusa na kujibu) kwenye vifaa vyote (Simu, Tablet, na Kompyuta)**, nimeongeza mambo yafuatayo:
+
+1. **Haptic Feedback (Kutetema kidogo)**: Kwenye simu, mtu anapobonyeza kitufe cha kunakili au kufungua picha, simu inatetema kidogo (vibrate) kama uthibitisho.
+2. **Kubonyeza "Enter"**: Mtu akiingiza Code, hahitaji kubonyeza kitufe cha "Fungua". Akibonyeza "Enter" kwenye keyboard ya simu, picha inafunguka moja kwa moja.
+3. **Micro-Animations (Miondoko Midogo)**:
+   * Vitufe (Buttons) vinapungua ukubwa kidogo (shrink) unapovibonyeza ili vionekane kama vimebonyezwa kweli.
+   * Kadi za wachangiaji zinapanda juu kidogo (lift) unapozigusa kwa mouse kwenye kompyuta.
+   * Kisanduku cha kuandika Code kinang'aa (glow) kinapoguswa.
+4. **Kufocus Kisanduku cha Code**: Mtu akibonyeza sehemu yoyote ya ile picha iliyofichwa, keyboard inafunguka moja kwa moja tayari kwa kuandika.
+5. **Scroll Nyororo (Smooth Scroll)**: Unapobonyeza menyu ya chini, inakurupuka (scroll) kwa mwendo mzuri badala ya kuruka ghafla.
+
+Futa code yote kwenye file lako la **`index.html`**, kisha paste hii hapa chini:
+
+```html
 <!DOCTYPE html>
 <html lang="sw">
 <head>
@@ -47,6 +61,8 @@
       --radius: 20px;
       --shadow-app: 0 6px 20px rgba(229, 154, 184, 0.15);
     }
+
+    html { scroll-behavior: smooth; }
 
     body {
       font-family: var(--font-sans);
@@ -103,10 +119,11 @@
     /* LANGUAGE TOGGLE BUTTON */
     .lang-btn { 
       background: transparent; color: var(--wine); border: 1px solid var(--wine); 
-      padding: 5px 12px; border-radius: 20px; font-weight: 700; font-size: 0.75rem; 
-      cursor: pointer; transition: background 0.2s; margin-left: auto;
+      padding: 6px 14px; border-radius: 20px; font-weight: 700; font-size: 0.75rem; 
+      cursor: pointer; transition: background 0.2s, transform 0.1s; margin-left: auto;
     }
     .lang-btn:hover { background: var(--wine); color: #fff; }
+    .lang-btn:active { transform: scale(0.92); }
 
     /* TYPOGRAPHY */
     h1, h2, h3, h4 { font-family: var(--font-serif); font-weight: 600; color: var(--wine); }
@@ -131,17 +148,16 @@
       outline: 2px solid var(--rose);
       background: #fff;
       box-shadow: 0 10px 25px -5px rgba(229, 154, 184, 0.4);
-      transition: transform 0.3s ease;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
       position: relative;
       overflow: hidden;
-      user-select: none;
-      -webkit-user-drag: none;
-      -webkit-touch-callout: none;
+      cursor: pointer;
     }
     
     .photo-frame:nth-child(1) { transform: rotate(-3deg); }
     .photo-frame:nth-child(2) { transform: rotate(3deg); }
-    .photo-frame:hover { transform: rotate(0deg) scale(1.03); z-index: 10; }
+    .photo-frame:hover { transform: rotate(0deg) scale(1.05); box-shadow: 0 15px 35px -5px rgba(229, 154, 184, 0.6); z-index: 10; }
+    .photo-frame:active { transform: scale(0.98); }
     
     .photo-frame img {
       width: 100%; height: 100%; object-fit: cover;
@@ -177,19 +193,22 @@
     .lock-text { color: #fff; font-size: 0.7rem; font-weight: 500; margin-bottom: 8px; line-height: 1.3; }
 
     .code-input {
-      width: 90%; padding: 8px 10px; border-radius: 12px;
+      width: 90%; padding: 10px; border-radius: 12px;
       border: 1px solid var(--gold); background: rgba(255,255,255,0.95);
-      font-family: var(--font-sans); font-size: 0.75rem; text-align: center;
+      font-family: var(--font-sans); font-size: 0.8rem; text-align: center;
       outline: none; margin-bottom: 10px; text-transform: uppercase;
+      transition: box-shadow 0.2s;
     }
+    .code-input:focus { box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.5); }
     
     .unlock-btn {
       background: var(--gold); color: var(--wine); border: none;
-      padding: 8px 20px; border-radius: 20px; font-weight: 700; font-size: 0.75rem;
-      cursor: pointer; transition: background 0.2s;
+      padding: 10px 24px; border-radius: 20px; font-weight: 700; font-size: 0.8rem;
+      cursor: pointer; transition: background 0.2s, transform 0.1s;
       margin-top: 4px;
     }
     .unlock-btn:hover { background: #fff; }
+    .unlock-btn:active { transform: scale(0.92); }
 
     .photo-frame.unlocked .tracey-pic {
       filter: blur(0px) grayscale(0%);
@@ -238,12 +257,16 @@
     .pay-card { background: linear-gradient(145deg, #5D0E24, #801635); border-radius: 24px; padding: 28px; color: #fff; box-shadow: 0 15px 30px -10px rgba(93, 14, 36, 0.5); position: relative; overflow: hidden; border: 1px solid rgba(229, 154, 184, 0.3); }
     .pay-title { font-family: var(--font-serif); font-size: 1.2rem; font-weight: 600; margin-bottom: 20px; display: flex; align-items: center; gap: 8px; color: var(--rose); }
     
-    .pay-field { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 16px; padding: 16px 20px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; transition: background 0.2s; }
+    .pay-field { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 16px; padding: 16px 20px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; transition: background 0.2s, transform 0.1s; }
     .pay-field.clickable { cursor: pointer; }
-    .pay-field.clickable:active { background: rgba(255,255,255,0.15); transform: scale(0.99); }
+    .pay-field.clickable:hover { background: rgba(255,255,255,0.12); }
+    .pay-field.clickable:active { background: rgba(255,255,255,0.2); transform: scale(0.98); }
+    
     .pay-label { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(255,255,255,0.6); margin-bottom: 4px; display: block; }
     .pay-value { font-size: 1.2rem; font-weight: 600; letter-spacing: 0.02em; }
-    .copy-icon { background: var(--gold); color: var(--wine); border-radius: 12px; width: 40px; height: 40px; display: flex; justify-content: center; align-items: center; transition: background 0.2s; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+    .copy-icon { background: var(--gold); color: var(--wine); border-radius: 12px; width: 40px; height: 40px; display: flex; justify-content: center; align-items: center; transition: background 0.2s, transform 0.1s; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+    .pay-field:active .copy-icon { transform: scale(0.9); }
+    
     .deadline { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; color: rgba(255,255,255,0.8); margin-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 16px; }
 
     .step-item { display: flex; gap: 12px; margin-bottom: 16px; align-items: flex-start; }
@@ -266,11 +289,13 @@
     .legend-item { display: flex; align-items: center; gap: 6px; font-size: 0.75rem; color: var(--ink-muted); font-weight: 500; background: #fff; padding: 6px 12px; border-radius: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.02); border: 1px solid var(--border); }
 
     .search-bar { position: relative; margin-bottom: 16px; }
-    .search-bar input { width: 100%; padding: 16px 16px 16px 44px; border: 1px solid var(--border); border-radius: 20px; font-family: var(--font-sans); font-size: 0.9rem; box-shadow: var(--shadow-app); outline: none; background: #fff; }
+    .search-bar input { width: 100%; padding: 16px 16px 16px 44px; border: 1px solid var(--border); border-radius: 20px; font-family: var(--font-sans); font-size: 0.9rem; box-shadow: var(--shadow-app); outline: none; background: #fff; transition: border 0.2s; }
     .search-bar input:focus { border-color: var(--rose); }
     .search-bar svg { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; stroke: var(--rose); fill: none; stroke-width: 2; }
     
-    .person-card { display: flex; align-items: center; gap: 12px; background: #fff; border-radius: 20px; padding: 14px 16px; box-shadow: var(--shadow-app); margin-bottom: 10px; border: 1px solid var(--border); }
+    .person-card { display: flex; align-items: center; gap: 12px; background: #fff; border-radius: 20px; padding: 14px 16px; box-shadow: var(--shadow-app); margin-bottom: 10px; border: 1px solid var(--border); transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .person-card:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(229, 154, 184, 0.2); }
+    
     .person-avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--bg-app); color: var(--wine); display: flex; justify-content: center; align-items: center; font-weight: 700; font-size: 0.9rem; border: 1px solid var(--rose); }
     .person-details { flex: 1; min-width: 0; }
     .person-name { font-weight: 600; font-size: 0.95rem; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -283,10 +308,13 @@
     .thanks-card b { color: var(--gold); }
 
     .thanks-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 24px; }
-    .btn-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--rose); color: var(--wine); padding: 14px 28px; border-radius: 30px; font-weight: 700; font-size: 0.95rem; text-decoration: none; transition: background 0.2s; border: none; cursor: pointer; box-shadow: 0 6px 15px rgba(229, 154, 184, 0.4); }
+    .btn-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--rose); color: var(--wine); padding: 14px 28px; border-radius: 30px; font-weight: 700; font-size: 0.95rem; text-decoration: none; transition: background 0.2s, transform 0.1s; border: none; cursor: pointer; box-shadow: 0 6px 15px rgba(229, 154, 184, 0.4); }
     .btn-primary:hover { background: #fff; }
-    .btn-outline { display: inline-flex; align-items: center; gap: 8px; background: transparent; color: var(--rose); border: 1px solid var(--rose); padding: 14px 28px; border-radius: 30px; font-weight: 600; font-size: 0.95rem; text-decoration: none; transition: background 0.2s; cursor: pointer; }
+    .btn-primary:active { transform: scale(0.95); }
+    
+    .btn-outline { display: inline-flex; align-items: center; gap: 8px; background: transparent; color: var(--rose); border: 1px solid var(--rose); padding: 14px 28px; border-radius: 30px; font-weight: 600; font-size: 0.95rem; text-decoration: none; transition: background 0.2s, transform 0.1s; cursor: pointer; }
     .btn-outline:hover { background: rgba(229, 154, 184, 0.1); }
+    .btn-outline:active { transform: scale(0.95); }
 
     .bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 1000;
@@ -295,12 +323,13 @@
       padding: 8px 10px; padding-bottom: calc(8px + env(safe-area-inset-bottom));
       box-shadow: 0 -4px 15px rgba(229, 154, 184, 0.1);
     }
-    .nav-item { display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: var(--ink-muted); transition: color 0.2s; flex: 1; padding: 8px 0; border-radius: 12px; cursor: pointer; border: none; background: transparent; }
+    .nav-item { display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: var(--ink-muted); transition: color 0.2s, transform 0.1s; flex: 1; padding: 8px 0; border-radius: 12px; cursor: pointer; border: none; background: transparent; }
     .nav-item svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.2s; }
     .nav-item span { font-size: 0.65rem; font-weight: 600; }
     .nav-item.active { color: var(--wine); }
     .nav-item.active svg { transform: translateY(-2px); fill: rgba(229, 154, 184, 0.3); stroke: var(--wine); }
     .nav-item.active span { color: var(--wine); }
+    .nav-item:active { transform: scale(0.9); }
 
     .toast { position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%) translateY(20px); background: var(--wine); color: #fff; padding: 12px 24px; border-radius: 30px; font-size: 0.85rem; font-weight: 500; opacity: 0; pointer-events: none; transition: opacity 0.3s, transform 0.3s; z-index: 2000; display: flex; align-items: center; gap: 8px; box-shadow: 0 8px 20px rgba(93, 14, 36, 0.4); }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
@@ -342,14 +371,14 @@
         </div>
         
         <!-- PICHA YA TRACEY (Imefichwa kwa Code) -->
-        <div class='photo-frame' id='tracey-frame' oncontextmenu='return false;' ondragstart='return false;'>
+        <div class='photo-frame' id='tracey-frame' oncontextmenu='return false;' ondragstart='return false;' onclick="focusInput()">
           <img alt='Tracey Laizer' class='tracey-pic' src='https://i.ibb.co/TDBmSKPD/Whats-App-Image-2026-12-08-at-15-28-53.jpg'/>
           
           <!-- SEHEMU YA CODE -->
           <div class='lock-overlay' id='tracey-lock'>
             <div class='lock-icon'>🔒</div>
             <div class='lock-text' data-i18n="lockText">Picha imefichwa.<br/>Ingiza Code ya Mchango.</div>
-            <input autocomplete='off' class='code-input' id='code-input' placeholder='CODE...' type='password'/>
+            <input autocomplete='off' class='code-input' id='code-input' placeholder='CODE...' type='password' onkeypress="if(event.key === 'Enter') unlockTracey()"/>
             <button class='unlock-btn' onclick="unlockTracey()" data-i18n="unlockBtn">Fungua</button>
           </div>
         </div>
@@ -555,11 +584,20 @@
 
   <script>
     // ==========================================
+    // HAPTIC FEEDBACK (KUTETEMA KWA SIMU)
+    // ==========================================
+    function vibrateDevice(ms = 50) {
+      if ("vibrate" in navigator) {
+        try { navigator.vibrate(ms); } catch (e) {}
+      }
+    }
+
+    // ==========================================
     // TRANSLATIONS DICTIONARY
     // ==========================================
     const translations = {
       sw: {
-        heroEyebrow: "UKURASA WA HARUSI YA", // IMEBADILISHWA
+        heroEyebrow: "UKURASA WA HARUSI YA",
         lockText: "Picha imefichwa.<br/>Ingiza Code ya Mchango.",
         unlockBtn: "Fungua",
         nameAmp: "na",
@@ -619,7 +657,7 @@
         shareText: "Tushirikiane kufanikisha harusi ya Julius Sangawe na Tracey Laizer — 27 Desemba 2026. M-Pesa: 0725970589 (Julius Sangawe)."
       },
       en: {
-        heroEyebrow: "WEDDING PAGE OF", // IMEBADILISHWA
+        heroEyebrow: "WEDDING PAGE OF",
         lockText: "Photo is locked.<br/>Enter Contribution Code.",
         unlockBtn: "Unlock",
         nameAmp: "&",
@@ -715,6 +753,7 @@
     }
 
     function toggleLanguage() {
+      vibrateDevice(30); // Vibrate on toggle
       setLanguage(currentLang === 'sw' ? 'en' : 'sw');
     }
 
@@ -801,6 +840,13 @@
       }
     });
 
+    // NEW: Focus input on photo click
+    function focusInput() {
+      if (!document.getElementById('tracey-frame').classList.contains('unlocked')) {
+        document.getElementById('code-input').focus();
+      }
+    }
+
     function unlockTracey() {
       const input = document.getElementById("code-input");
       const enteredCode = input.value.trim().toUpperCase();
@@ -808,6 +854,7 @@
       let usedCodes = JSON.parse(localStorage.getItem('used_mchango_codes')) || [];
 
       if (usedCodes.includes(enteredCode)) {
+        vibrateDevice([50, 50, 50]); // Double vibration for error
         input.classList.add("shake");
         input.style.borderColor = "red";
         showToast(translations[currentLang].codeTumika);
@@ -820,6 +867,7 @@
       }
 
       if (VALID_CODES.includes(enteredCode)) {
+        vibrateDevice(100); // Success vibration
         usedCodes.push(enteredCode);
         localStorage.setItem('used_mchango_codes', JSON.stringify(usedCodes));
 
@@ -830,6 +878,7 @@
         startLockTimer(UNLOCK_DURATION);
         
       } else {
+        vibrateDevice([50, 50, 50]); // Error vibration
         input.classList.add("shake");
         input.style.borderColor = "red";
         showToast(translations[currentLang].codeSahihi);
@@ -862,6 +911,7 @@
     }
 
     function sharePage() {
+      vibrateDevice(30);
       const shareData = {
         title: translations[currentLang].shareTitle,
         text: translations[currentLang].shareText,
@@ -966,6 +1016,7 @@
     }
 
     function copyText(text, element) {
+      vibrateDevice(40); // Vibrate on copy
       if (navigator.clipboard && window.isSecureContext) {
         navigator.clipboard.writeText(text).then(() => { showCopySuccess(text, element); }).catch(err => { fallbackCopyTextToClipboard(text, element); });
       } else {
@@ -1007,6 +1058,7 @@
     }
 
     function setActive(el) {
+      vibrateDevice(20); // Vibrate on tab switch
       document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
       el.classList.add('active');
     }
@@ -1031,3 +1083,4 @@
   </script>
 </body>
 </html>
+```
