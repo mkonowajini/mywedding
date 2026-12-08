@@ -28,7 +28,7 @@
     
     :root {
       --bg-app: #FFF5F8;
-      --bg-card: rgba(255, 255, 255, 0.85);
+      --bg-card: #FFFFFF; /* Nyepesi kwa simu */
       --ink: #331A22;
       --ink-muted: #805E6A;
       --wine: #5D0E24;
@@ -45,7 +45,7 @@
       --font-script: 'Great Vibes', cursive;
       --font-sans: 'Outfit', sans-serif;
       --radius: 20px;
-      --shadow-app: 0 8px 30px rgba(229, 154, 184, 0.15);
+      --shadow-app: 0 6px 20px rgba(229, 154, 184, 0.15); /* Nyepesi */
     }
 
     body {
@@ -61,41 +61,38 @@
       position: relative;
     }
 
-    /* FLOATING HEARTS BACKGROUND */
+    /* FLOATING HEARTS BACKGROUND (Nyepesi) */
     .hearts-bg {
       position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; overflow: hidden;
     }
     .heart {
-      position: absolute; bottom: -10%; font-size: 1.5rem; opacity: 0;
-      animation: floatUp 12s linear infinite;
+      position: absolute; bottom: -10%; font-size: 1.2rem; opacity: 0;
+      animation: floatUp 10s linear infinite;
       color: var(--rose);
     }
-    .heart:nth-child(1) { left: 10%; animation-duration: 14s; animation-delay: 0s; }
-    .heart:nth-child(2) { left: 30%; animation-duration: 18s; animation-delay: 2s; font-size: 1rem; }
-    .heart:nth-child(3) { left: 60%; animation-duration: 15s; animation-delay: 5s; font-size: 2rem; opacity: 0.5; }
-    .heart:nth-child(4) { left: 80%; animation-duration: 20s; animation-delay: 1s; font-size: 1.2rem; }
-    .heart:nth-child(5) { left: 50%; animation-duration: 16s; animation-delay: 7s; font-size: 1.8rem; }
+    .heart:nth-child(1) { left: 15%; animation-duration: 12s; animation-delay: 0s; }
+    .heart:nth-child(2) { left: 50%; animation-duration: 15s; animation-delay: 4s; font-size: 1rem; }
+    .heart:nth-child(3) { left: 85%; animation-duration: 13s; animation-delay: 2s; font-size: 1.5rem; }
+    
+    /* Nimeondoa rotate(360deg) ili kupunguza matumizi ya GPU */
     @keyframes floatUp {
-      0% { transform: translateY(0) rotate(0deg); opacity: 0; }
-      20% { opacity: 0.6; }
-      80% { opacity: 0.6; }
-      100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+      0% { transform: translateY(0); opacity: 0; }
+      20% { opacity: 0.4; }
+      80% { opacity: 0.4; }
+      100% { transform: translateY(-100vh); opacity: 0; }
     }
 
-    /* KINGA YA PRINT (CTRL+P) */
-    @media print {
-      body * { display: none !important; }
-    }
+    @media print { body * { display: none !important; } }
 
     /* APP LAYOUT */
     .app-container { width: 100%; max-width: 600px; margin: 0 auto; padding: 0 16px; position: relative; z-index: 1; }
     .section { padding: 40px 0; scroll-margin-top: 60px; }
     .text-center { text-align: center; }
 
-    /* APP HEADER */
+    /* APP HEADER (Imeondolewa Backdrop filter) */
     .app-header {
       position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      background: rgba(255, 245, 248, 0.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      background: var(--bg-app); /* Rangi safi */
       padding: 12px 20px; padding-top: calc(12px + env(safe-area-inset-top));
       display: flex; justify-content: space-between; align-items: center;
       border-bottom: 1px solid var(--border);
@@ -108,13 +105,12 @@
     .eyebrow { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.2em; color: var(--rose); font-weight: 600; margin-bottom: 8px; display: block; }
     .section-title { font-size: 1.8rem; line-height: 1.1; margin-bottom: 12px; font-family: var(--font-serif); color: var(--wine); }
     
-    /* HERO / HOME - Centered */
     .hero {
       min-height: 85vh; display: flex; flex-direction: column; justify-content: center; align-items: center;
       text-align: center; padding: 90px 16px 40px; position: relative; overflow: hidden;
     }
 
-    /* COUPLE PHOTOS (Premium Frame) */
+    /* COUPLE PHOTOS */
     .couple-photos {
       display: flex; justify-content: center; align-items: center; gap: 20px;
       margin-top: 15px; margin-bottom: 25px; position: relative; z-index: 2;
@@ -126,8 +122,8 @@
       border: 3px solid #fff;
       outline: 2px solid var(--rose);
       background: #fff;
-      box-shadow: 0 15px 35px -5px rgba(229, 154, 184, 0.4);
-      transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+      box-shadow: 0 10px 25px -5px rgba(229, 154, 184, 0.4);
+      transition: transform 0.3s ease;
       position: relative;
       overflow: hidden;
       user-select: none;
@@ -135,37 +131,37 @@
       -webkit-touch-callout: none;
     }
     
-    .photo-frame:nth-child(1) { transform: rotate(-5deg); }
-    .photo-frame:nth-child(2) { transform: rotate(5deg); }
-    
-    .photo-frame:hover { transform: rotate(0deg) scale(1.05); z-index: 10; }
+    .photo-frame:nth-child(1) { transform: rotate(-3deg); }
+    .photo-frame:nth-child(2) { transform: rotate(3deg); }
+    .photo-frame:hover { transform: rotate(0deg) scale(1.03); z-index: 10; }
     
     .photo-frame img {
       width: 100%; height: 100%; object-fit: cover;
       border-radius: 80px 80px 20px 20px;
       pointer-events: none; 
       -webkit-user-drag: none;
-      transition: filter 0.8s ease, transform 0.8s ease;
+      transition: filter 0.5s ease, transform 0.5s ease; /* Nyepesi */
     }
 
+    /* BLUR IME PUNGUIZWA */
     .tracey-pic {
-      filter: blur(25px) grayscale(100%); 
-      transform: scale(1.2);
+      filter: blur(15px) grayscale(100%); 
+      transform: scale(1.1);
     }
     
     body.window-blurred .photo-frame.unlocked .tracey-pic {
-      filter: blur(25px) grayscale(100%) !important;
-      transform: scale(1.2) !important;
+      filter: blur(15px) grayscale(100%) !important;
+      transform: scale(1.1) !important;
     }
 
+    /* LOCK OVERLAY (Imeondolewa backdrop-filter) */
     .lock-overlay {
       position: absolute; inset: 0;
-      background: rgba(93, 14, 36, 0.8);
-      backdrop-filter: blur(5px);
+      background: rgba(93, 14, 36, 0.9); /* Solid semi-transparent */
       display: flex; flex-direction: column; justify-content: center; align-items: center;
       padding: 15px; text-align: center;
       border-radius: 80px 80px 20px 20px;
-      transition: opacity 0.5s ease;
+      transition: opacity 0.3s ease;
       z-index: 5;
     }
     
@@ -202,7 +198,7 @@
       25% { transform: translateX(-5px); }
       75% { transform: translateX(5px); }
     }
-    .shake { animation: shake 0.4s ease-in-out; border-color: red !important; }
+    .shake { animation: shake 0.3s ease-in-out; border-color: red !important; }
 
     .hero-names {
       font-family: var(--font-script); font-size: clamp(3rem, 10vw, 4.5rem);
@@ -211,7 +207,7 @@
     }
     .name-text {
       color: var(--wine);
-      text-shadow: 2px 2px 8px rgba(229, 154, 184, 0.4);
+      text-shadow: 1px 1px 5px rgba(229, 154, 184, 0.4);
     }
     .name-amp { font-size: 0.5em; font-style: italic; color: var(--rose); display: flex; align-items: center; gap: 10px; margin: -5px 0; }
     .name-amp::before, .name-amp::after { content: ""; height: 1px; width: 40px; background: var(--rose); }
@@ -221,21 +217,19 @@
     .countdown-container { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; margin-top: 25px; }
     .countdown-label { font-size: 0.75rem; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.15em; font-weight: 600; margin-bottom: 12px; }
     .countdown { display: flex; justify-content: center; gap: 10px; width: 100%; max-width: 320px; margin: 0 auto; }
-    .cd-box { flex: 1; background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 14px 4px; box-shadow: 0 4px 15px rgba(229, 154, 184, 0.1); }
+    .cd-box { flex: 1; background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 14px 4px; box-shadow: 0 4px 10px rgba(229, 154, 184, 0.1); }
     .cd-box b { display: block; font-family: var(--font-serif); font-size: 1.8rem; font-weight: 700; color: var(--wine); line-height: 1; }
     .cd-box small { display: block; font-size: 0.6rem; text-transform: uppercase; color: var(--ink-muted); margin-top: 6px; font-weight: 600; }
 
-    .card { background: var(--bg-card); backdrop-filter: blur(10px); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow-app); margin-bottom: 20px; border: 1px solid #fff; }
+    .card { background: var(--bg-card); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow-app); margin-bottom: 20px; border: 1px solid var(--border); }
     
     .invite-quote { font-family: var(--font-serif); font-size: 1.3rem; font-style: italic; color: var(--wine); margin-bottom: 16px; text-align: center; border-bottom: 1px dashed var(--border); padding-bottom: 16px; line-height: 1.2; }
     .invite-text { font-size: 0.95rem; color: var(--ink-muted); margin-bottom: 16px; line-height: 1.8; }
     .invite-text strong { color: var(--wine); }
     .invite-sign { font-size: 0.85rem; color: var(--ink-muted); font-weight: 500; text-align: center; margin-top: 20px; }
-    
     .invite-sign b { display: block; font-family: var(--font-serif); font-style: italic; font-size: 1.1rem; color: var(--wine); margin-top: 4px; }
 
-    .pay-card { background: linear-gradient(145deg, #5D0E24, #801635); border-radius: 24px; padding: 28px; color: #fff; box-shadow: 0 20px 40px -15px rgba(93, 14, 36, 0.5); position: relative; overflow: hidden; border: 1px solid rgba(229, 154, 184, 0.3); }
-    .pay-card::after { content: ''; position: absolute; top: -50px; right: -50px; width: 180px; height: 180px; background: radial-gradient(circle, rgba(229,154,184,0.2) 0%, transparent 70%); border-radius: 50%; }
+    .pay-card { background: linear-gradient(145deg, #5D0E24, #801635); border-radius: 24px; padding: 28px; color: #fff; box-shadow: 0 15px 30px -10px rgba(93, 14, 36, 0.5); position: relative; overflow: hidden; border: 1px solid rgba(229, 154, 184, 0.3); }
     .pay-title { font-family: var(--font-serif); font-size: 1.2rem; font-weight: 600; margin-bottom: 20px; display: flex; align-items: center; gap: 8px; color: var(--rose); }
     
     .pay-field { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 16px; padding: 16px 20px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; transition: background 0.2s; }
@@ -243,12 +237,12 @@
     .pay-field.clickable:active { background: rgba(255,255,255,0.15); transform: scale(0.99); }
     .pay-label { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(255,255,255,0.6); margin-bottom: 4px; display: block; }
     .pay-value { font-size: 1.2rem; font-weight: 600; letter-spacing: 0.02em; }
-    .copy-icon { background: var(--gold); color: var(--wine); border-radius: 12px; width: 40px; height: 40px; display: flex; justify-content: center; align-items: center; transition: all 0.2s; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+    .copy-icon { background: var(--gold); color: var(--wine); border-radius: 12px; width: 40px; height: 40px; display: flex; justify-content: center; align-items: center; transition: background 0.2s; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
     .deadline { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; color: rgba(255,255,255,0.8); margin-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 16px; }
 
     .step-item { display: flex; gap: 12px; margin-bottom: 16px; align-items: flex-start; }
     .step-item:last-child { margin-bottom: 0; }
-    .step-num { flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--rose); color: #fff; display: flex; justify-content: center; align-items: center; font-size: 0.8rem; font-weight: 700; margin-top: 2px; box-shadow: 0 4px 10px rgba(229, 154, 184, 0.3); }
+    .step-num { flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--rose); color: #fff; display: flex; justify-content: center; align-items: center; font-size: 0.8rem; font-weight: 700; margin-top: 2px; }
     .step-text { font-size: 0.95rem; color: var(--ink-muted); }
     .step-text strong { color: var(--wine); }
 
@@ -260,7 +254,7 @@
     .progress-box { background: #fff; border-radius: 16px; padding: 24px; box-shadow: var(--shadow-app); border: 1px solid var(--border); }
     .progress-top { display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 0.85rem; font-weight: 600; }
     .progress-track { height: 10px; background: var(--bg-app); border-radius: 10px; overflow: hidden; }
-    .progress-fill { height: 100%; width: 0; background: linear-gradient(90deg, var(--rose), var(--wine)); border-radius: 10px; transition: width 1.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
+    .progress-fill { height: 100%; width: 0; background: linear-gradient(90deg, var(--rose), var(--wine)); border-radius: 10px; transition: width 1.5s ease-in-out; }
 
     .status-legend { display: flex; justify-content: center; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
     .legend-item { display: flex; align-items: center; gap: 6px; font-size: 0.75rem; color: var(--ink-muted); font-weight: 500; background: #fff; padding: 6px 12px; border-radius: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.02); border: 1px solid var(--border); }
@@ -278,24 +272,23 @@
     .person-status { font-size: 1.2rem; }
 
     .thanks-card { background: linear-gradient(145deg, #5D0E24, #801635); color: #fff; border-radius: 24px; padding: 32px 24px; text-align: center; box-shadow: 0 15px 30px -10px rgba(93, 14, 36, 0.4); border: 1px solid rgba(229, 154, 184, 0.3); }
-    
     .thanks-card h2 { color: var(--rose); font-family: var(--font-serif); font-size: 2.2rem; margin-bottom: 12px; }
     .thanks-card p { color: rgba(255,255,255,0.85); font-size: 0.95rem; margin-bottom: 12px; line-height: 1.6; }
     .thanks-card b { color: var(--gold); }
 
     .thanks-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 24px; }
-    .btn-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--rose); color: var(--wine); padding: 14px 28px; border-radius: 30px; font-weight: 700; font-size: 0.95rem; text-decoration: none; transition: background 0.2s; border: none; cursor: pointer; box-shadow: 0 8px 20px rgba(229, 154, 184, 0.4); }
+    .btn-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--rose); color: var(--wine); padding: 14px 28px; border-radius: 30px; font-weight: 700; font-size: 0.95rem; text-decoration: none; transition: background 0.2s; border: none; cursor: pointer; box-shadow: 0 6px 15px rgba(229, 154, 184, 0.4); }
     .btn-primary:hover { background: #fff; }
     .btn-outline { display: inline-flex; align-items: center; gap: 8px; background: transparent; color: var(--rose); border: 1px solid var(--rose); padding: 14px 28px; border-radius: 30px; font-weight: 600; font-size: 0.95rem; text-decoration: none; transition: background 0.2s; cursor: pointer; }
     .btn-outline:hover { background: rgba(229, 154, 184, 0.1); }
 
+    /* BOTTOM NAV (Nyepesi) */
     .bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 1000;
-      background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
-      border-top: 1px solid var(--border);
+      background: #ffffff; border-top: 1px solid var(--border);
       display: flex; justify-content: space-around; align-items: center;
       padding: 8px 10px; padding-bottom: calc(8px + env(safe-area-inset-bottom));
-      box-shadow: 0 -5px 20px rgba(229, 154, 184, 0.1);
+      box-shadow: 0 -4px 15px rgba(229, 154, 184, 0.1);
     }
     .nav-item { display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: var(--ink-muted); transition: color 0.2s; flex: 1; padding: 8px 0; border-radius: 12px; cursor: pointer; border: none; background: transparent; }
     .nav-item svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.2s; }
@@ -304,10 +297,10 @@
     .nav-item.active svg { transform: translateY(-2px); fill: rgba(229, 154, 184, 0.3); stroke: var(--wine); }
     .nav-item.active span { color: var(--wine); }
 
-    .toast { position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%) translateY(20px); background: var(--wine); color: #fff; padding: 12px 24px; border-radius: 30px; font-size: 0.85rem; font-weight: 500; opacity: 0; pointer-events: none; transition: all 0.3s; z-index: 2000; display: flex; align-items: center; gap: 8px; box-shadow: 0 10px 25px rgba(93, 14, 36, 0.4); }
+    .toast { position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%) translateY(20px); background: var(--wine); color: #fff; padding: 12px 24px; border-radius: 30px; font-size: 0.85rem; font-weight: 500; opacity: 0; pointer-events: none; transition: opacity 0.3s, transform 0.3s; z-index: 2000; display: flex; align-items: center; gap: 8px; box-shadow: 0 8px 20px rgba(93, 14, 36, 0.4); }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    .reveal { opacity: 0; transform: translateY(20px); transition: all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); }
+    .reveal { opacity: 0; transform: translateY(15px); transition: opacity 0.5s ease, transform 0.5s ease; }
     .reveal.active { opacity: 1; transform: none; }
   </style>
 </head>
@@ -318,8 +311,6 @@
     <div class="heart">❤️</div>
     <div class="heart">💖</div>
     <div class="heart">💕</div>
-    <div class="heart">🤍</div>
-    <div class="heart">💗</div>
   </div>
 
   <!-- APP HEADER -->
@@ -407,7 +398,7 @@
           M-Pesa
         </div>
         
-        <!-- NAMBA INA KITUFE CHA COPY (Nimetumia double quotes ' ' badala ya &apos;) -->
+        <!-- NAMBA INA KITUFE CHA COPY -->
         <div class='pay-field clickable' onclick="copyText('0725970589', this)">
           <div>
             <span class='pay-label'>Namba ya Simu</span>
@@ -801,7 +792,7 @@
       document.getElementById('cd-s').textContent = pad(s % 60);
     }
 
-    // MFUMO WA KOPI ULIOREKEBISHWA (Na Fallback)
+    // MFUMO WA KOPI ULIOREKEBISHWA (Instant Feedback)
     function copyText(text, element) {
       if (navigator.clipboard && window.isSecureContext) {
         navigator.clipboard.writeText(text).then(() => {
@@ -841,12 +832,15 @@
       const iconBox = element.querySelector('.copy-icon');
       if (!iconBox) return;
       
+      // Badilisha rangi kuwa Green haraka
       iconBox.style.background = "var(--green)";
       iconBox.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+      
+      // Rudisha kwenye rangi ya mwanzo baada ya sekunde 1.5 (Sio 2 kama mwanzo ili isisue)
       setTimeout(() => {
         iconBox.style.background = "var(--gold)";
         iconBox.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>';
-      }, 2000);
+      }, 1500);
     }
 
     let toastTimer;
@@ -854,7 +848,7 @@
       $("#toast-text").textContent = msg;
       $("#toast").classList.add("show");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => $("#toast").classList.remove("show"), 3500);
+      toastTimer = setTimeout(() => $("#toast").classList.remove("show"), 3000);
     }
 
     function setActive(el) {
