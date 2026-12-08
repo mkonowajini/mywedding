@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset='UTF-8'/>
+  <meta content='width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover' name='viewport'/>
+  <meta content='#5D0E24' name='theme-color'/>
+  <meta content='yes' name='apple-mobile-web-app-capable'/>
+  <meta content='black-translucent' name='apple-mobile-web-app-status-bar-style'/>
+  <title>Harusi ya Julius & Tracey | 27.12.2026</title>
+  
+  <!-- OPEN GRAPH TAGS (SHARE PREVIEW) -->
+  <meta content='Harusi ya Julius & Tracey - 27.12.2026' property='og:title'/>
+  <meta content='Tushirikiane kufanikisha maandalizi ya harusi yetu. Mchango wako wa upendo ni muhimu sana! Bonyeza kuona maelezo zaidi. 💍🥂' property='og:description'/>
+  <meta content='https://i.ibb.co/jZgXhNWJ/Whats-App-Image-2026-12-08-at-15-28-52-1.jpg' property='og:image'/>
+  <meta content='website' property='og:type'/>
+  <meta content='Harusi ya Julius & Tracey' property='og:site_name'/>
+
+  <!-- TWITTER CARDS -->
+  <meta content='summary_large_image' name='twitter:card'/>
+  <meta content='Harusi ya Julius & Tracey - 27.12.2026' name='twitter:title'/>
+  <meta content='Tushirikiane kufanikisha maandalizi ya harusi yetu. Mchango wako wa upendo ni muhimu sana! Bonyeza kuona maelezo zaidi. 💍🥂' name='twitter:description'/>
+  <meta content='https://i.ibb.co/jZgXhNWJ/Whats-App-Image-2026-12-08-at-15-28-52-1.jpg' name='twitter:image'/>
+  
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    
+    :root {
+      --bg-app: #FFF5F8;
+      --bg-card: rgba(255, 255, 255, 0.85);
+      --ink: #331A22;
+      --ink-muted: #805E6A;
+      --wine: #5D0E24;
+      --wine-light: #801635;
+      --rose: #E59AB8;
+      --gold: #D4AF37;
+      --gold-light: #F8E8C1;
+      --border: #F5D6E0;
+      --green: #10B981;
+      --green-bg: #D1FAE5;
+      --amber: #F59E0B;
+      --amber-bg: #FEF3C7;
+      --font-serif: 'Cormorant Garamond', serif;
+      --font-script: 'Great Vibes', cursive;
+      --font-sans: 'Outfit', sans-serif;
+      --radius: 20px;
+      --shadow-app: 0 8px 30px rgba(229, 154, 184, 0.15);
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-app);
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      padding-bottom: calc(80px + env(safe-area-inset-bottom));
+      user-select: none; 
+      -webkit-user-select: none;
+      position: relative;
+    }
+
+    /* FLOATING HEARTS BACKGROUND */
+    .hearts-bg {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; overflow: hidden;
+    }
+    .heart {
+      position: absolute; bottom: -10%; font-size: 1.5rem; opacity: 0;
+      animation: floatUp 12s linear infinite;
+      color: var(--rose);
+    }
+    .heart:nth-child(1) { left: 10%; animation-duration: 14s; animation-delay: 0s; }
+    .heart:nth-child(2) { left: 30%; animation-duration: 18s; animation-delay: 2s; font-size: 1rem; }
+    .heart:nth-child(3) { left: 60%; animation-duration: 15s; animation-delay: 5s; font-size: 2rem; opacity: 0.5; }
+    .heart:nth-child(4) { left: 80%; animation-duration: 20s; animation-delay: 1s; font-size: 1.2rem; }
+    .heart:nth-child(5) { left: 50%; animation-duration: 16s; animation-delay: 7s; font-size: 1.8rem; }
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+      20% { opacity: 0.6; }
+      80% { opacity: 0.6; }
+      100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* KINGA YA PRINT (CTRL+P) */
+    @media print {
+      body * { display: none !important; }
+    }
+
+    /* APP LAYOUT */
+    .app-container { width: 100%; max-width: 600px; margin: 0 auto; padding: 0 16px; position: relative; z-index: 1; }
+    .section { padding: 40px 0; scroll-margin-top: 60px; }
+    .text-center { text-align: center; }
+
+    /* APP HEADER */
+    .app-header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(255, 245, 248, 0.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      padding: 12px 20px; padding-top: calc(12px + env(safe-area-inset-top));
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .header-title { font-family: var(--font-serif); font-size: 1.2rem; font-weight: 700; color: var(--wine); }
+    .header-badge { font-size: 0.7rem; background: var(--gold-light); color: var(--wine); padding: 4px 12px; border-radius: 20px; font-weight: 600; border: 1px solid var(--gold); }
+
+    /* TYPOGRAPHY */
+    h1, h2, h3, h4 { font-family: var(--font-serif); font-weight: 600; color: var(--wine); }
+    .eyebrow { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.2em; color: var(--rose); font-weight: 600; margin-bottom: 8px; display: block; }
+    .section-title { font-size: 1.8rem; line-height: 1.1; margin-bottom: 12px; font-family: var(--font-serif); color: var(--wine); }
+    
+    /* HERO / HOME - Centered */
+    .hero {
+      min-height: 85vh; display: flex; flex-direction: column; justify-content: center; align-items: center;
+      text-align: center; padding: 90px 16px 40px; position: relative; overflow: hidden;
+    }
+
+    /* COUPLE PHOTOS (Premium Frame) */
+    .couple-photos {
+      display: flex; justify-content: center; align-items: center; gap: 20px;
+      margin-top: 15px; margin-bottom: 25px; position: relative; z-index: 2;
+    }
+    .photo-frame {
+      width: clamp(120px, 35vw, 160px);
+      aspect-ratio: 3 / 4;
+      border-radius: 80px 80px 24px 24px;
+      border: 3px solid #fff;
+      outline: 2px solid var(--rose);
+      background: #fff;
+      box-shadow: 0 15px 35px -5px rgba(229, 154, 184, 0.4);
+      transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-drag: none;
+      -webkit-touch-callout: none;
+    }
+    
+    .photo-frame:nth-child(1) { transform: rotate(-5deg); }
+    .photo-frame:nth-child(2) { transform: rotate(5deg); }
+    
+    .photo-frame:hover { transform: rotate(0deg) scale(1.05); z-index: 10; }
+    
+    .photo-frame img {
+      width: 100%; height: 100%; object-fit: cover;
+      border-radius: 80px 80px 20px 20px;
+      pointer-events: none; 
+      -webkit-user-drag: none;
+      transition: filter 0.8s ease, transform 0.8s ease;
+    }
+
+    .tracey-pic {
+      filter: blur(25px) grayscale(100%); 
+      transform: scale(1.2);
+    }
+    
+    body.window-blurred .photo-frame.unlocked .tracey-pic {
+      filter: blur(25px) grayscale(100%) !important;
+      transform: scale(1.2) !important;
+    }
+
+    .lock-overlay {
+      position: absolute; inset: 0;
+      background: rgba(93, 14, 36, 0.8);
+      backdrop-filter: blur(5px);
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      padding: 15px; text-align: center;
+      border-radius: 80px 80px 20px 20px;
+      transition: opacity 0.5s ease;
+      z-index: 5;
+    }
+    
+    .lock-icon { font-size: 2rem; margin-bottom: 6px; animation: pulse 2s infinite; color: var(--rose); }
+    @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
+
+    .lock-text { color: #fff; font-size: 0.7rem; font-weight: 500; margin-bottom: 8px; line-height: 1.3; }
+
+    .code-input {
+      width: 90%; padding: 8px 10px; border-radius: 12px;
+      border: 1px solid var(--gold); background: rgba(255,255,255,0.95);
+      font-family: var(--font-sans); font-size: 0.75rem; text-align: center;
+      outline: none; margin-bottom: 10px; text-transform: uppercase;
+    }
+    
+    .unlock-btn {
+      background: var(--gold); color: var(--wine); border: none;
+      padding: 8px 20px; border-radius: 20px; font-weight: 700; font-size: 0.75rem;
+      cursor: pointer; transition: background 0.2s;
+      margin-top: 4px;
+    }
+    .unlock-btn:hover { background: #fff; }
+
+    .photo-frame.unlocked .tracey-pic {
+      filter: blur(0px) grayscale(0%);
+      transform: scale(1);
+    }
+    .photo-frame.unlocked .lock-overlay {
+      opacity: 0; pointer-events: none;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+    .shake { animation: shake 0.4s ease-in-out; border-color: red !important; }
+
+    .hero-names {
+      font-family: var(--font-script); font-size: clamp(3rem, 10vw, 4.5rem);
+      line-height: 1.1; font-weight: 700; margin: 10px 0;
+      display: flex; flex-direction: column; align-items: center; gap: 0px;
+    }
+    .name-text {
+      color: var(--wine);
+      text-shadow: 2px 2px 8px rgba(229, 154, 184, 0.4);
+    }
+    .name-amp { font-size: 0.5em; font-style: italic; color: var(--rose); display: flex; align-items: center; gap: 10px; margin: -5px 0; }
+    .name-amp::before, .name-amp::after { content: ""; height: 1px; width: 40px; background: var(--rose); }
+
+    .date-pill { display: inline-flex; align-items: center; gap: 8px; padding: 10px 24px; border: 1px solid var(--rose); border-radius: 30px; font-size: 0.95rem; font-weight: 600; color: var(--wine); background: #fff; box-shadow: var(--shadow-app); margin-top: 15px; letter-spacing: 0.05em; }
+    
+    .countdown-container { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; margin-top: 25px; }
+    .countdown-label { font-size: 0.75rem; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.15em; font-weight: 600; margin-bottom: 12px; }
+    .countdown { display: flex; justify-content: center; gap: 10px; width: 100%; max-width: 320px; margin: 0 auto; }
+    .cd-box { flex: 1; background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 14px 4px; box-shadow: 0 4px 15px rgba(229, 154, 184, 0.1); }
+    .cd-box b { display: block; font-family: var(--font-serif); font-size: 1.8rem; font-weight: 700; color: var(--wine); line-height: 1; }
+    .cd-box small { display: block; font-size: 0.6rem; text-transform: uppercase; color: var(--ink-muted); margin-top: 6px; font-weight: 600; }
+
+    .card { background: var(--bg-card); backdrop-filter: blur(10px); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow-app); margin-bottom: 20px; border: 1px solid #fff; }
+    
+    .invite-quote { font-family: var(--font-serif); font-size: 1.3rem; font-style: italic; color: var(--wine); margin-bottom: 16px; text-align: center; border-bottom: 1px dashed var(--border); padding-bottom: 16px; line-height: 1.2; }
+    .invite-text { font-size: 0.95rem; color: var(--ink-muted); margin-bottom: 16px; line-height: 1.8; }
+    .invite-text strong { color: var(--wine); }
+    .invite-sign { font-size: 0.85rem; color: var(--ink-muted); font-weight: 500; text-align: center; margin-top: 20px; }
+    
+    .invite-sign b { display: block; font-family: var(--font-serif); font-style: italic; font-size: 1.1rem; color: var(--wine); margin-top: 4px; }
+
+    .pay-card { background: linear-gradient(145deg, #5D0E24, #801635); border-radius: 24px; padding: 28px; color: #fff; box-shadow: 0 20px 40px -15px rgba(93, 14, 36, 0.5); position: relative; overflow: hidden; border: 1px solid rgba(229, 154, 184, 0.3); }
+    .pay-card::after { content: ''; position: absolute; top: -50px; right: -50px; width: 180px; height: 180px; background: radial-gradient(circle, rgba(229,154,184,0.2) 0%, transparent 70%); border-radius: 50%; }
+    .pay-title { font-family: var(--font-serif); font-size: 1.2rem; font-weight: 600; margin-bottom: 20px; display: flex; align-items: center; gap: 8px; color: var(--rose); }
+    
+    .pay-field { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 16px; padding: 16px 20px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; transition: background 0.2s; }
+    .pay-field.clickable { cursor: pointer; }
+    .pay-field.clickable:active { background: rgba(255,255,255,0.15); transform: scale(0.99); }
+    .pay-label { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(255,255,255,0.6); margin-bottom: 4px; display: block; }
+    .pay-value { font-size: 1.2rem; font-weight: 600; letter-spacing: 0.02em; }
+    .copy-icon { background: var(--gold); color: var(--wine); border-radius: 12px; width: 40px; height: 40px; display: flex; justify-content: center; align-items: center; transition: all 0.2s; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+    .deadline { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; color: rgba(255,255,255,0.8); margin-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 16px; }
+
+    .step-item { display: flex; gap: 12px; margin-bottom: 16px; align-items: flex-start; }
+    .step-item:last-child { margin-bottom: 0; }
+    .step-num { flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--rose); color: #fff; display: flex; justify-content: center; align-items: center; font-size: 0.8rem; font-weight: 700; margin-top: 2px; box-shadow: 0 4px 10px rgba(229, 154, 184, 0.3); }
+    .step-text { font-size: 0.95rem; color: var(--ink-muted); }
+    .step-text strong { color: var(--wine); }
+
+    .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+    .stat-box { background: #fff; border-radius: 16px; padding: 16px; text-align: center; box-shadow: var(--shadow-app); border: 1px solid var(--border); }
+    .stat-box b { display: block; font-family: var(--font-sans); font-size: 1.3rem; font-weight: 700; color: var(--wine); margin-bottom: 2px; }
+    .stat-box small { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-muted); font-weight: 600; }
+
+    .progress-box { background: #fff; border-radius: 16px; padding: 24px; box-shadow: var(--shadow-app); border: 1px solid var(--border); }
+    .progress-top { display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 0.85rem; font-weight: 600; }
+    .progress-track { height: 10px; background: var(--bg-app); border-radius: 10px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0; background: linear-gradient(90deg, var(--rose), var(--wine)); border-radius: 10px; transition: width 1.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
+
+    .status-legend { display: flex; justify-content: center; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+    .legend-item { display: flex; align-items: center; gap: 6px; font-size: 0.75rem; color: var(--ink-muted); font-weight: 500; background: #fff; padding: 6px 12px; border-radius: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.02); border: 1px solid var(--border); }
+
+    .search-bar { position: relative; margin-bottom: 16px; }
+    .search-bar input { width: 100%; padding: 16px 16px 16px 44px; border: 1px solid var(--border); border-radius: 20px; font-family: var(--font-sans); font-size: 0.9rem; box-shadow: var(--shadow-app); outline: none; background: #fff; }
+    .search-bar input:focus { border-color: var(--rose); }
+    .search-bar svg { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; stroke: var(--rose); fill: none; stroke-width: 2; }
+    
+    .person-card { display: flex; align-items: center; gap: 12px; background: #fff; border-radius: 20px; padding: 14px 16px; box-shadow: var(--shadow-app); margin-bottom: 10px; border: 1px solid var(--border); }
+    .person-avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--bg-app); color: var(--wine); display: flex; justify-content: center; align-items: center; font-weight: 700; font-size: 0.9rem; border: 1px solid var(--rose); }
+    .person-details { flex: 1; min-width: 0; }
+    .person-name { font-weight: 600; font-size: 0.95rem; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .person-amount { font-size: 0.8rem; color: var(--ink-muted); margin-top: 2px; }
+    .person-status { font-size: 1.2rem; }
+
+    .thanks-card { background: linear-gradient(145deg, #5D0E24, #801635); color: #fff; border-radius: 24px; padding: 32px 24px; text-align: center; box-shadow: 0 15px 30px -10px rgba(93, 14, 36, 0.4); border: 1px solid rgba(229, 154, 184, 0.3); }
+    
+    .thanks-card h2 { color: var(--rose); font-family: var(--font-serif); font-size: 2.2rem; margin-bottom: 12px; }
+    .thanks-card p { color: rgba(255,255,255,0.85); font-size: 0.95rem; margin-bottom: 12px; line-height: 1.6; }
+    .thanks-card b { color: var(--gold); }
+
+    .thanks-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 24px; }
+    .btn-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--rose); color: var(--wine); padding: 14px 28px; border-radius: 30px; font-weight: 700; font-size: 0.95rem; text-decoration: none; transition: background 0.2s; border: none; cursor: pointer; box-shadow: 0 8px 20px rgba(229, 154, 184, 0.4); }
+    .btn-primary:hover { background: #fff; }
+    .btn-outline { display: inline-flex; align-items: center; gap: 8px; background: transparent; color: var(--rose); border: 1px solid var(--rose); padding: 14px 28px; border-radius: 30px; font-weight: 600; font-size: 0.95rem; text-decoration: none; transition: background 0.2s; cursor: pointer; }
+    .btn-outline:hover { background: rgba(229, 154, 184, 0.1); }
+
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 1000;
+      background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+      border-top: 1px solid var(--border);
+      display: flex; justify-content: space-around; align-items: center;
+      padding: 8px 10px; padding-bottom: calc(8px + env(safe-area-inset-bottom));
+      box-shadow: 0 -5px 20px rgba(229, 154, 184, 0.1);
+    }
+    .nav-item { display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: var(--ink-muted); transition: color 0.2s; flex: 1; padding: 8px 0; border-radius: 12px; cursor: pointer; border: none; background: transparent; }
+    .nav-item svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.2s; }
+    .nav-item span { font-size: 0.65rem; font-weight: 600; }
+    .nav-item.active { color: var(--wine); }
+    .nav-item.active svg { transform: translateY(-2px); fill: rgba(229, 154, 184, 0.3); stroke: var(--wine); }
+    .nav-item.active span { color: var(--wine); }
+
+    .toast { position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%) translateY(20px); background: var(--wine); color: #fff; padding: 12px 24px; border-radius: 30px; font-size: 0.85rem; font-weight: 500; opacity: 0; pointer-events: none; transition: all 0.3s; z-index: 2000; display: flex; align-items: center; gap: 8px; box-shadow: 0 10px 25px rgba(93, 14, 36, 0.4); }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .reveal { opacity: 0; transform: translateY(20px); transition: all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); }
+    .reveal.active { opacity: 1; transform: none; }
+  </style>
+</head>
+
+<body>
+  <!-- FLOATING HEARTS BACKGROUND -->
+  <div class="hearts-bg">
+    <div class="heart">❤️</div>
+    <div class="heart">💖</div>
+    <div class="heart">💕</div>
+    <div class="heart">🤍</div>
+    <div class="heart">💗</div>
+  </div>
+
+  <!-- APP HEADER -->
+  <header class='app-header'>
+    <div class='header-title'>J & T</div>
+    <div class='header-badge'>27.12.2026</div>
+  </header>
+
+  <!-- VIEW: HOME -->
+  <section class='hero' id='home'>
+    <div class='app-container'>
+      <span class='eyebrow reveal'>Sherehe ya Mapenzi</span>
+      
+      <!-- PICHA ZA WANAOFAHANA -->
+      <div class='couple-photos reveal' style='transition-delay: 0.1s;'>
+        <!-- PICHA YA JULIUS (Wazi) -->
+        <div class='photo-frame' oncontextmenu='return false;' ondragstart='return false;'>
+          <img alt='Julius Sangawe' src='https://i.ibb.co/jZgXhNWJ/Whats-App-Image-2026-12-08-at-15-28-52-1.jpg'/>
+        </div>
+        
+        <!-- PICHA YA TRACEY (Imefichwa kwa Code) -->
+        <div class='photo-frame' id='tracey-frame' oncontextmenu='return false;' ondragstart='return false;'>
+          <img alt='Tracey Laizer' class='tracey-pic' src='https://i.ibb.co/TDBmSKPD/Whats-App-Image-2026-12-08-at-15-28-53.jpg'/>
+          
+          <!-- SEHEMU YA CODE -->
+          <div class='lock-overlay' id='tracey-lock'>
+            <div class='lock-icon'>🔒</div>
+            <div class='lock-text'>Picha imefichwa.<br/>Ingiza Code ya Mchango.</div>
+            <input autocomplete='off' class='code-input' id='code-input' placeholder='CODE...' type='password'/>
+            <button class='unlock-btn' onclick='unlockTracey()'>Fungua</button>
+          </div>
+        </div>
+      </div>
+
+      <h1 class='hero-names reveal' style='transition-delay: 0.2s;'>
+        <span class='name-text'>Julius Sangawe</span>
+        <span class='name-amp'>na</span>
+        <span class='name-text'>Tracey Laizer</span>
+      </h1>
+
+      <div class='date-pill reveal' style='transition-delay: 0.3s;'>
+        <svg fill='none' height='16' stroke='currentColor' stroke-width='2' viewBox='0 0 24 24' width='16'><rect height='18' rx='2' ry='2' width='18' x='3' y='4'/><line x1='16' x2='16' y1='2' y2='6'/><line x1='8' x2='8' y1='2' y2='6'/><line x1='3' x2='21' y1='10' y2='10'/></svg>
+        27 Desemba 2026
+      </div>
+
+      <!-- COUNTDOWN KATIKATI KABISA -->
+      <div class='countdown-container reveal' style='transition-delay: 0.4s;'>
+        <div class='countdown-label'>Siku Zilizosalia</div>
+        <div class='countdown'>
+          <div class='cd-box'><b id='cd-d'>00</b><small>Siku</small></div>
+          <div class='cd-box'><b id='cd-h'>00</b><small>Saa</small></div>
+          <div class='cd-box'><b id='cd-m'>00</b><small>Dakika</small></div>
+          <div class='cd-box'><b id='cd-s'>00</b><small>Sekunde</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class='app-container'>
+    <!-- MWALIKO -->
+    <div class='card reveal'>
+      <p class='invite-quote'>“Upendo ni mchango mkubwa kuliko wote.”</p>
+      <p class='invite-text'>
+        Kwa upendo na heshima, Familia ya <strong>Henry Sangawe</strong> inapenda kuwaalika ndugu, jamaa, na marafiki kushirikiana nasi katika kufanikisha maandalizi ya harusi ya kijana wetu mpendwa <strong>Julius Sangawe</strong> na mchumba wake <strong>Tracey Laizer</strong>.
+      </p>
+      <p class='invite-text'>
+        Ushiriki wako ni sehemu muhimu ya kufanikisha siku hii. Tunakukaribisha kwa mikono miwili kuwa sehemu ya safari hii ya furaha na mapenzi.
+      </p>
+      <div class='invite-sign'>
+        Kwa heshima na upendo,<br/>
+        <b>Familia ya Henry Sangawe</b>
+      </div>
+    </div>
+
+    <!-- MCHANGO / M-PESA -->
+    <div class='section' id='changia'>
+      <div class='text-center reveal' style='margin-bottom: 24px;'>
+        <span class='eyebrow'>Tuma Zawadi</span>
+        <h2 class='section-title'>Mchango wa Upendo</h2>
+      </div>
+
+      <div class='pay-card reveal'>
+        <div class='pay-title'>
+          <svg fill='none' height='20' stroke='currentColor' stroke-width='2' viewBox='0 0 24 24' width='20'><rect height='20' rx='2' ry='2' width='14' x='5' y='2'/><line x1='12' x2='12.01' y1='18' y2='18'/></svg>
+          M-Pesa
+        </div>
+        
+        <!-- NAMBA INA KITUFE CHA COPY -->
+        <div class='pay-field clickable' onclick='copyText(&apos;0725970589&apos;, this)'>
+          <div>
+            <span class='pay-label'>Namba ya Simu</span>
+            <div class='pay-value'>0725 970 589</div>
+          </div>
+          <div class='copy-icon'>
+            <svg fill='none' height='18' stroke='currentColor' stroke-width='2' viewBox='0 0 24 24' width='18'><rect height='13' rx='2' ry='2' width='13' x='9' y='9'/><path d='M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1'/></svg>
+          </div>
+        </div>
+
+        <!-- JINA HALINA KITUFE CHA COPY -->
+        <div class='pay-field'>
+          <div>
+            <span class='pay-label'>Jina la Mpokeaji</span>
+            <div class='pay-value'>Julius Sangawe</div>
+          </div>
+        </div>
+
+        <div class='deadline'>
+          <svg fill='none' height='14' stroke='currentColor' stroke-width='2' viewBox='0 0 24 24' width='14'><circle cx='12' cy='12' r='10'/><polyline points='12 6 12 12 16 14'/></svg>
+          Mwisho: <strong>22 Desemba 2026</strong>
+        </div>
+      </div>
+
+      <!-- MAELEKEZO -->
+      <div class='card reveal' style='margin-top: 16px;'>
+        <h4 style='font-family: var(--font-sans); font-size: 1rem; margin-bottom: 16px; color: var(--wine);'>Jinsi ya Kuchangia</h4>
+        <div class='step-item'>
+          <div class='step-num'>1</div>
+          <div class='step-text'>Gusa kisanduku cha namba hapo juu ili kunakili.</div>
+        </div>
+        <div class='step-item'>
+          <div class='step-num'>2</div>
+          <div class='step-text'>Nenda kwenye <strong>M-Pesa &#8594; Tuma Pesa</strong>.</div>
+        </div>
+        <div class='step-item'>
+          <div class='step-num'>3</div>
+          <div class='step-text'>Weka namba kwa usahihi hakikisha Jina limetoka <strong>Julius Sangawe</strong>.</div>
+        </div>
+        <div class='step-item'>
+          <div class='step-num'>4</div>
+          <div class='step-text'>Weka kiasi kisha maliza kwa kulipa.</div>
+        </div>
+        <div class='step-item'>
+          <div class='step-num'>5</div>
+          <div class='step-text'>Hongera sana! Asante kwa support yako nicheki DM kwa ajili ya code kumuona mke wetu.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAENDELEO -->
+    <div class='section'>
+      <div class='text-center reveal' style='margin-bottom: 24px;'>
+        <span class='eyebrow'>Maendeleo</span>
+        <h2 class='section-title'>Hali ya Mchango</h2>
+      </div>
+
+      <div class='stats-grid reveal'>
+        <div class='stat-box'><b id='stat-count'>0</b><small>Wachangiaji</small></div>
+        <div class='stat-box'><b id='stat-done' style='color: var(--green);'>TZS 0</b><small>Imekamilika</small></div>
+        <div class='stat-box'><b id='stat-pledge' style='color: var(--amber);'>TZS 0</b><small>Ahadi</small></div>
+        <div class='stat-box'><b id='stat-total'>TZS 0</b><small>Jumla</small></div>
+      </div>
+
+      <div class='progress-box reveal'>
+        <div class='progress-top'>
+          <span>Ahadi Zilizokamilika</span>
+          <span id='progress-label' style='color: var(--wine);'>0%</span>
+        </div>
+        <div class='progress-track'>
+          <div class='progress-fill' id='progress-fill'></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ORODHA -->
+    <div class='section' id='orodha'>
+      <div class='text-center reveal' style='margin-bottom: 24px;'>
+        <span class='eyebrow'>Orodha</span>
+        <h2 class='section-title'>Wachangiaji</h2>
+      </div>
+
+      <!-- LEGEND: MAELEZO YA ALAMA -->
+      <div class='status-legend reveal'>
+        <div class='legend-item'><span>&#9989;</span> Amekamilisha</div>
+        <div class='legend-item'><span>🅰&#65039;</span> Ameahidi</div>
+        <div class='legend-item'><span>&#9203;</span> Bado</div>
+      </div>
+
+      <div class='search-bar reveal'>
+        <svg viewBox='0 0 24 24'><circle cx='11' cy='11' r='7'/><path d='m20 20-3.5-3.5'/></svg>
+        <input autocomplete='off' id='search' placeholder='Tafuta jina...' type='search'/>
+      </div>
+
+      <div id='people'></div>
+    </div>
+
+    <!-- SHUKRANI & SHARE BUTTONS -->
+    <div class='section' id='shukrani'>
+      <div class='thanks-card reveal'>
+        <h2>Shukrani za Dhati</h2>
+        <p>Familia ya <b>Henry Sangawe</b> inatoa shukrani za dhati kwa kila mmoja anayeguswa na kufanikisha maandalizi haya.</p>
+        <p>Mungu awabariki sana na awajalie afya, amani na mafanikio.</p>
+        
+        <!-- VITUFE VYA KUSHARE -->
+        <div class='thanks-actions'>
+          <a class='btn-primary' href='https://wa.me/?text=Mchango%20wa%20Harusi%20ya%20Julius%20Sangawe%20na%20Tracey%20Laizer%20-%2027%20Desemba%202026.%20M-Pesa%3A%200725970589%20(Julius%20Sangawe)' rel='noopener' target='_blank'>
+            <svg fill='currentColor' height='20' viewBox='0 0 24 24' width='20'><path d='M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.13c-.24.68-1.4 1.31-1.94 1.36-.5.05-.96.23-3.24-.68-2.73-1.08-4.46-3.87-4.6-4.05-.14-.18-1.1-1.46-1.1-2.78 0-1.32.69-1.97.94-2.24.24-.27.53-.34.71-.34.18 0 .36 0 .51.01.16.01.38-.06.6.46.23.55.78 1.9.85 2.04.07.14.11.31.02.5-.09.18-.14.3-.27.46-.14.16-.29.36-.41.48-.14.14-.28.29-.12.57.16.27.72 1.19 1.55 1.93 1.06.95 1.96 1.24 2.23 1.38.27.14.43.12.59-.07.16-.18.68-.79.86-1.06.18-.27.36-.23.61-.14.25.09 1.6.76 1.87.9.27.14.45.2.52.32.07.11.07.68-.17 1.36z'/></svg>
+            Share WhatsApp
+          </a>
+          <button class='btn-outline' onclick='sharePage()'>
+            <svg fill='none' height='20' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' viewBox='0 0 24 24' width='20'><circle cx='18' cy='5' r='3'/><circle cx='6' cy='12' r='3'/><circle cx='18' cy='19' r='3'/><path d='m8.6 13.5 6.8 3.9M15.4 6.6l-6.8 3.9'/></svg>
+            Share Ukurasa
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM NAVIGATION -->
+  <nav class='bottom-nav'>
+    <a class='nav-item active' href='#home' onclick='setActive(this)'>
+      <svg viewBox='0 0 24 24'><path d='M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'/><polyline points='9 22 9 12 15 12 15 22'/></svg>
+      <span>Nyumbani</span>
+    </a>
+    <a class='nav-item' href='#changia' onclick='setActive(this)'>
+      <svg viewBox='0 0 24 24'><rect height='14' rx='2' width='20' x='2' y='5'/><line x1='2' x2='22' y1='10' y2='10'/></svg>
+      <span>Mchango</span>
+    </a>
+    <a class='nav-item' href='#orodha' onclick='setActive(this)'>
+      <svg viewBox='0 0 24 24'><path d='M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2'/><circle cx='9' cy='7' r='4'/><path d='M23 21v-2a4 4 0 0 0-3-3.87'/><path d='M16 3.13a4 4 0 0 1 0 7.75'/></svg>
+      <span>Orodha</span>
+    </a>
+    <button class='nav-item' onclick='sharePage()'>
+      <svg viewBox='0 0 24 24'><circle cx='18' cy='5' r='3'/><circle cx='6' cy='12' r='3'/><circle cx='18' cy='19' r='3'/><path d='m8.6 13.5 6.8 3.9M15.4 6.6l-6.8 3.9'/></svg>
+      <span>Share</span>
+    </button>
+  </nav>
+
+  <!-- TOAST -->
+  <div class='toast' id='toast'>
+    <span id='toast-text'>Imenakiliwa!</span>
+  </div>
+
+  <script>
+    const VALID_CODES = [
+      "A7B9C2D4", "E5F8G1H3", "J6K9L2M4", "N8P1Q3R5", "S7T9U2V4", "W6X8Y1Z3", "B4C7D9E2", "F5G8H1J3", "K6L9M2N4", "P8Q1R3S5",
+      "T7U9V2W4", "X6Y8Z1A3", "C4D7E9F2", "G5H8J1K3", "L6M9N2P4", "Q8R1S3T5", "U7V9W2X4", "Y6Z8A1B3", "D4E7F9G2", "H5J8K1L3",
+      "M6N9P2Q4", "R8S1T3U5", "V7W9X2Y4", "Z6A8B1C3", "E4F7G9H2", "J5K8L1M3", "N6P9Q2R4", "S8T1U3V5", "W7X9Y2Z4", "A6B8C1D3",
+      "F4G7H9J2", "K5L8M1N3", "P6Q9R2S4", "T8U1V3W5", "X7Y9Z2A4", "B6C8D1E3", "G4H7J9K2", "L5M8N1P3", "Q6R9S2T4", "U8V1W3X5",
+      "Y7Z9A2B4", "C6D8E1F3", "H4J7K9L2", "M5N8P1Q3", "R6S9T2U4", "V8W1X3Y5", "Z7A9B2C4", "D6E8F1G3", "J4K7L9M2", "N5P8Q1R3",
+      "S6T9U2V4", "W8X1Y3Z5", "A9B2C4D6", "E7F1G3H5", "J8K2L4M6", "N9P3Q5R7", "S8T2U4V6", "W9X3Y5Z7", "A8B1C3D5", "E6F9G2H4",
+      "J7K1L3M5", "N8P2Q4R6", "S9T3U5V7", "W8X2Y4Z6", "A7B3C5D7", "E9F2G4H6", "J8K3L5M7", "N7P1Q3R5", "S6T8U1V3", "W5X7Y9Z2",
+      "A4B6C8D1", "E3F5G7H9", "J2K4L6M8", "N1P3Q5R7", "S2T4U6V8", "W3X5Y7Z9", "A1B2C3D4", "E5F6G7H8", "J9K1L2M3", "N4P5Q6R7",
+      "S8T9U1V2", "W3X4Y5Z6", "A7B8C9D1", "E2F3G4H5", "J6K7L8M9", "N1P2Q3R4", "S5T6U7V8", "W9X1Y2Z3", "A4B5C6D7", "E8F9G1H2",
+      "J3K4L5M6", "N7P8Q9R1", "S2T3U4V5", "W6X7Y8Z9", "A1B4C7D2", "E5F8G1H4", "J7K2L5M8", "N3P6Q9R4", "S1T4U7V2", "W5X8Y1Z4"
+    ];
+
+    const MICHANGO = [
+      { jina: "Dr. Joseph Chuwa",                 kiasi: 200000, hali: "done"   },
+      { jina: "Dr. Anthony Komba",                kiasi: 100000, hali: "done"   },
+      { jina: "Eng. Kambaulaya Nkanda",            kiasi: 100000, hali: "done"   },
+      { jina: "Eng. Hanc Shayo",                   kiasi: 100000, hali: "pledge" },
+      { jina: "Philipo Tweve",                kiasi: 100000, hali: "pledge" },
+      { jina: "Eng. Andrew Joakim",                kiasi: 50000,  hali: "pledge" },
+      { jina: "Eng. Ngowi Designer",               kiasi: 0,      hali: "pending"},
+      { jina: "Boss Kevin Zhang",                  kiasi: 0,      hali: "pending"},
+      { jina: "Boss Kyra Wang",                    kiasi: 0,      hali: "pending"},
+      { jina: "Eng. Loyce Ngoboka",                kiasi: 0,      hali: "pending"},
+      { jina: "Eng. Abbie Said",                   kiasi: 0,      hali: "pending"},
+      { jina: "Eng. Charles Kivuyo",               kiasi: 0,      hali: "pending"},
+      { jina: "Manfred Yohana",               kiasi: 0,      hali: "pending"},
+      { jina: "Razack Shitcoin",              kiasi: 0,      hali: "pending"},
+      { jina: "Japhet Shitcoin",              kiasi: 0,      hali: "pending"},
+      { jina: "Salum Mikindo",                kiasi: 0,      hali: "pending"},
+      { jina: "Dr. Edgar Mawalla",                kiasi: 0,      hali: "pending"},
+      { jina: "Magari Empire (Simon Msigala)",kiasi: 0,      hali: "pending"},
+      { jina: "Eng. Marthias Zollo",               kiasi: 0,      hali: "pending"},
+      { jina: "Neymat",                       kiasi: 0,      hali: "pending"},
+      { jina: "CEO GoldenSip Juice Bar",      kiasi: 0,      hali: "pending"},
+      { jina: "CEO SamiSai Group",            kiasi: 0,      hali: "pending"},
+      { jina: "CEO Congraphics Brand",        kiasi: 0,      hali: "pending"},
+      { jina: "CEO Owsome Pixar",             kiasi: 0,      hali: "pending"},
+      { jina: "Dir. Damorate",                kiasi: 0,      hali: "pending"},
+      { jina: "CEO MadauTheBuilder",          kiasi: 0,      hali: "pending"},
+      { jina: "Eng. Faddy",                   kiasi: 0,      hali: "pending"},
+      { jina: "Eng. Nicholaus Mkwasa",        kiasi: 0,      hali: "pending"}
+    ];
+
+    const TAREHE_HARUSI = new Date("2026-12-27T00:00:00+03:00").getTime();
+    const BADGE = { done: "✅", pledge: "🅰️", pending: "⏳" };
+    const UNLOCK_DURATION = 10 * 60 * 1000; 
+
+    const fmt = (n) => "TZS " + Number(n).toLocaleString("en-US");
+    const $  = (sel) => document.querySelector(sel);
+
+    let lockTimer;
+
+    window.addEventListener('load', () => {
+      const unlockTime = localStorage.getItem('tracey_unlock_time');
+      if (unlockTime) {
+        const timePassed = Date.now() - parseInt(unlockTime);
+        if (timePassed < UNLOCK_DURATION) {
+          applyUnlock();
+          startLockTimer(UNLOCK_DURATION - timePassed);
+        } else {
+          lockImage();
+        }
+      }
+    });
+
+    window.addEventListener('blur', () => {
+      document.body.classList.add('window-blurred');
+    });
+
+    window.addEventListener('focus', () => {
+      document.body.classList.remove('window-blurred');
+    });
+
+    document.addEventListener("keyup", function (e) {
+      if (e.key === "PrintScreen" || (e.ctrlKey && e.key === "p")) {
+        navigator.clipboard.writeText(""); 
+        document.body.classList.add('window-blurred');
+        setTimeout(() => document.body.classList.remove('window-blurred'), 1500);
+        alert("Kuchukua picha ya skrini kumezuiwa kwa ajili ya faragha!");
+      }
+    });
+
+    function unlockTracey() {
+      const input = document.getElementById("code-input");
+      const enteredCode = input.value.trim().toUpperCase();
+      
+      let usedCodes = JSON.parse(localStorage.getItem('used_mchango_codes')) || [];
+
+      if (usedCodes.includes(enteredCode)) {
+        input.classList.add("shake");
+        input.style.borderColor = "red";
+        showToast("Code hii tayari imetumika! Omba nyingine kwa Julius.");
+        
+        setTimeout(() => {
+          input.classList.remove("shake");
+          input.style.borderColor = "var(--gold)";
+        }, 500);
+        return; 
+      }
+
+      if (VALID_CODES.includes(enteredCode)) {
+        
+        usedCodes.push(enteredCode);
+        localStorage.setItem('used_mchango_codes', JSON.stringify(usedCodes));
+
+        applyUnlock();
+        showToast("Hongera! Picha imefunguliwa kwa dakika 10 🎉");
+        
+        localStorage.setItem('tracey_unlock_time', Date.now());
+        startLockTimer(UNLOCK_DURATION);
+        
+      } else {
+        input.classList.add("shake");
+        input.style.borderColor = "red";
+        showToast("Code si sahihi. Jaribu tena!");
+        
+        setTimeout(() => {
+          input.classList.remove("shake");
+          input.style.borderColor = "var(--gold)";
+        }, 500);
+      }
+    }
+
+    function applyUnlock() {
+      document.getElementById('tracey-frame').classList.add('unlocked');
+      document.getElementById('tracey-lock').style.display = 'none';
+    }
+
+    function lockImage() {
+      document.getElementById('tracey-frame').classList.remove('unlocked');
+      document.getElementById('tracey-lock').style.display = 'flex';
+      document.getElementById('code-input').value = '';
+      localStorage.removeItem('tracey_unlock_time');
+    }
+
+    function startLockTimer(duration) {
+      clearTimeout(lockTimer);
+      lockTimer = setTimeout(() => {
+        lockImage();
+        showToast("Muda wa kuona picha umekwisha! (Dakika 10)");
+      }, duration);
+    }
+
+    function sharePage() {
+      const shareData = {
+        title: "Mchango wa Harusi — Julius & Tracey",
+        text: "Tushirikiane kufanikisha harusi ya Julius Sangawe na Tracey Laizer — 27 Desemba 2026. M-Pesa: 0725970589 (Julius Sangawe).",
+        url: window.location.href
+      };
+
+      if (navigator.share) {
+        navigator.share(shareData).catch((err) => {
+          console.log("Share imekataliwa au haijaungwa mkono.", err);
+        });
+      } else {
+        navigator.clipboard.writeText(shareData.text + " " + shareData.url).then(() => {
+          showToast("Kiungo kimenakiliwa! Unaweza ku-share mwenyewe.");
+        }).catch(() => {
+          showToast("Nakili kiungo kwenye address bar.");
+        });
+      }
+    }
+
+    function getInitials(name) {
+      let cleanName = name.replace(/[\(\)\.\,]/g, '');
+      let words = cleanName.split(/\s+/);
+      const titles = ['dr', 'eng', 'ceo', 'boss', 'dir', 'mr', 'mrs', 'ms', 'prof', 'sir', 'madam'];
+      let validWords = words.filter(w => w.length > 0 && !titles.includes(w.toLowerCase()));
+      
+      if (validWords.length === 0) return name.substring(0, 2).toUpperCase();
+      if (validWords.length === 1) return validWords[0].substring(0, 1).toUpperCase();
+      
+      let first = validWords[0].substring(0, 1).toUpperCase();
+      let last = validWords[validWords.length - 1].substring(0, 1).toUpperCase();
+      
+      return first + last;
+    }
+
+    function renderPeople(filter = "") {
+      const q = filter.trim().toLowerCase();
+      const weight = { done: 1, pledge: 2, pending: 3 };
+
+      const data = MICHANGO
+        .filter((m) => m.jina.toLowerCase().includes(q))
+        .sort((a, b) => weight[a.hali] - weight[b.hali]);
+
+      const peopleEl = $("#people");
+
+      if (!data.length) {
+        peopleEl.innerHTML = `<div style="text-align: center; padding: 30px; color: var(--ink-muted);">Jina halijapatikana</div>`;
+        return;
+      }
+
+      peopleEl.innerHTML = data.map((m, i) => {
+        const icon = BADGE[m.hali] || BADGE.pending;
+        const kiasi = m.kiasi > 0 ? `<strong>${fmt(m.kiasi)}</strong>` : `<span style="color:#aaa">Bado</span>`;
+        const initials = getInitials(m.jina);
+        
+        return `
+          <div class="person-card">
+            <div class="person-avatar">${initials}</div>
+            <div class="person-details">
+              <div class="person-name">${m.jina}</div>
+              <div class="person-amount">${kiasi}</div>
+            </div>
+            <div class="person-status" title="${m.hali}">${icon}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderStats() {
+      const done   = MICHANGO.filter((m) => m.hali === "done").reduce((s, m) => s + (m.kiasi || 0), 0);
+      const pledge = MICHANGO.filter((m) => m.hali === "pledge").reduce((s, m) => s + (m.kiasi || 0), 0);
+      const total  = done + pledge;
+
+      $("#stat-count").textContent  = MICHANGO.length;
+      $("#stat-done").textContent   = fmt(done);
+      $("#stat-pledge").textContent = fmt(pledge);
+      $("#stat-total").textContent  = fmt(total);
+
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+      $("#progress-label").textContent = pct + "%";
+      setTimeout(() => { $("#progress-fill").style.width = pct + "%"; }, 300);
+    }
+
+    function tick() {
+      const sasa = new Date().getTime();
+      const diff = TAREHE_HARUSI - sasa;
+
+      if (diff <= 0) {
+        document.getElementById('cd-d').textContent = "00";
+        document.getElementById('cd-h').textContent = "00";
+        document.getElementById('cd-m').textContent = "00";
+        document.getElementById('cd-s').textContent = "00";
+        return;
+      }
+
+      const s = Math.floor(diff / 1000);
+      const pad = (n) => String(n).padStart(2, "0");
+      
+      document.getElementById('cd-d').textContent = pad(Math.floor(s / 86400));
+      document.getElementById('cd-h').textContent = pad(Math.floor((s % 86400) / 3600));
+      document.getElementById('cd-m').textContent = pad(Math.floor((s % 3600) / 60));
+      document.getElementById('cd-s').textContent = pad(s % 60);
+    }
+
+    function copyText(text, element) {
+      navigator.clipboard.writeText(text).then(() => {
+        showToast("Imenakiliwa: " + text);
+        const iconBox = element.querySelector('.copy-icon');
+        if (!iconBox) return;
+        
+        iconBox.style.background = "var(--green)";
+        iconBox.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+        setTimeout(() => {
+          iconBox.style.background = "var(--gold)";
+          iconBox.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>';
+        }, 2000);
+      });
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      $("#toast-text").textContent = msg;
+      $("#toast").classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => $("#toast").classList.remove("show"), 3500);
+    }
+
+    function setActive(el) {
+      document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+      el.classList.add('active');
+    }
+
+    $("#search").addEventListener("input", (e) => renderPeople(e.target.value));
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("active");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+    renderPeople();
+    renderStats();
+    tick();
+    setInterval(tick, 1000);
+  </script>
+</body>
+</html>
