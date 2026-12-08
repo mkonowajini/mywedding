@@ -807,23 +807,17 @@
     });
 
     // ==========================================
-    // ALARM SYSTEM LOGIC
+    // ALARM SYSTEM LOGIC (TEST MODE - SEKUNDE 5)
     // ==========================================
     let audioCtx = null;
-    let lastRingKey = "";
     let alarmInterval = null;
     let isAlarmEnabled = false;
-
-    // Badilisha masaa haya upendavyo (mfumo wa saa 24: 0 hadi 23)
-    const MORNING_HOUR = 6;   // 06:00 asubuhi
-    const NIGHT_HOUR   = 20;  // 20:00 (8:00 usiku)
 
     function playAlarmBeep() {
       if (!audioCtx) return;
       
-      vibrateDevice([100, 100, 100]); // Tetemesha simu
+      vibrateDevice([100, 100, 100]);
 
-      // Milio mitatu mfululizo kama alarm fupi
       [0, 0.35, 0.7].forEach((offset) => {
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
@@ -842,23 +836,6 @@
       });
     }
 
-    function checkTimeAndRing() {
-      const now = new Date();
-      const hour = now.getHours();
-      const minute = now.getMinutes();
-
-      // Inalia ndani ya dakika ya kwanza ya saa uliyoweka (mfano 06:00 au 20:00)
-      if ((hour === MORNING_HOUR || hour === NIGHT_HOUR) && minute === 0) {
-        const ringKey = `${now.toDateString()}-${hour}`;
-        if (lastRingKey !== ringKey) {
-          lastRingKey = ringKey;
-          playAlarmBeep();
-          // Tumia Toast badala ya alert ili isizuie simu
-          showToast(translations[currentLang].alarmAlert);
-        }
-      }
-    }
-
     function enableAlarm() {
       const btn = document.getElementById('alarmBtn');
       
@@ -875,18 +852,31 @@
         audioCtx.resume();
       }
 
-      // Jaribio la sauti mara moja anapowasha ili ahakikishe sauti inafanya kazi
+      // Piga jaribio la kwanza papo hapo
       playAlarmBeep();
-
-      // Weka alama kuwa imewashwa
-      isAlarmEnabled = true;
-      btn.classList.add('active');
       showToast(translations[currentLang].alarmActivated);
 
-      // Angalia saa kila sekunde 20
+      isAlarmEnabled = true;
+      btn.classList.add('active');
+
+      // ==========================================
+      // HAPA NDIO TEST MODE ILIPO (SEKUNDE 5)
+      // ==========================================
+      if (!alarmInterval) {
+        alarmInterval = setInterval(() => {
+          playAlarmBeep();
+          showToast(translations[currentLang].alarmAlert);
+        }, 5000); // 5000ms = Sekunde 5
+      }
+      
+      /* 
+      // HIKI NI CODE HALISI YA KUTUMIKA BAADA YA KUMALIZA TEST
+      // (Ili kuirudisha, ondoa alama za /* na */ hapa chini, na ufute ile ya juu)
+      
       if (!alarmInterval) {
         alarmInterval = setInterval(checkTimeAndRing, 20000);
       }
+      */
     }
 
     // ==========================================
