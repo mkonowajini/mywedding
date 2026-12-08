@@ -168,7 +168,7 @@
 
     /* Kufifia unapotoka nje (Anti-Screenshot) */
     body.window-blurred .photo-frame.unlocked .tracey-pic {
-      opacity: 0 !important;
+      opacity: 0 !important; 
     }
 
     .lock-overlay {
@@ -364,7 +364,6 @@
         
         <!-- PICHA YA TRACEY (Imefichwa kwa Code) -->
         <div class='photo-frame' id='tracey-frame' onclick="focusInput()">
-          <!-- HAPA NIMEONDOA SRC HALISI NA KUWEKA DATA-SRC -->
           <img alt='Tracey Laizer' class='tracey-pic' id='tracey-img' src='data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=' data-src='https://i.ibb.co/TDBmSKPD/Whats-App-Image-2026-12-08-at-15-28-53.jpg' oncontextmenu='return false;' ondragstart='return false;'/>
           
           <!-- SEHEMU YA CODE -->
@@ -768,7 +767,7 @@
     ];
 
     const MICHANGO = [
-      { jina: "Ibrahim Shee",                     kiasi: 30000,  hali: "done"   }, 
+      { jina: "Ibrahim Shee",                   kiasi: 30000,  hali: "done"   }, // IMEONGezwa Hapa
       { jina: "Dr. Joseph Chuwa",                 kiasi: 200000, hali: "done"   },
       { jina: "Dr. Anthony Komba",                kiasi: 100000, hali: "done"   },
       { jina: "Eng. Kambaulaya Nkanda",            kiasi: 100000, hali: "done"   },
@@ -947,17 +946,9 @@
       const q = filter.trim().toLowerCase();
       const weight = { done: 1, pledge: 2, pending: 3 };
 
-      // HAPA NDIO NIMEBADILISHA MFUMO WA KUPANGA (SORTING)
       const data = MICHANGO
         .filter((m) => m.jina.toLowerCase().includes(q))
-        .sort((a, b) => {
-          // 1. Panga kwa kiasi (Kubwa kwenda kidogo)
-          if (b.kiasi !== a.kiasi) {
-            return b.kiasi - a.kiasi;
-          }
-          // 2. Kama kiasi kinalingana, panga kwa hali (Amekamilisha kwanza)
-          return weight[a.hali] - weight[b.hali];
-        });
+        .sort((a, b) => weight[a.hali] - weight[b.hali]);
 
       const peopleEl = $("#people");
 
