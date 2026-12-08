@@ -1,3 +1,12 @@
+Ili kuweka kitufe cha kubadilisha lugha (Language Toggle) kinachobadilisha maandishi yote ya ukurasa kutoka **Kiswahili kwenda Kiingereza**, tumetumia mbinu maalum inayoitwa `data-i18n`. 
+
+Nimeongeza kitufe kidogo juu kulia (kwenye Header) kilichoandikwa **"EN"**. Ukibonyeza, lugha yote itabadilika kuwa Kiingereza, na kitufe kitabadilika kuwa **"SW"** ili urudi kwenye Kiswahili.
+
+Pia, mfumo unakumbuka lugha uliyochagua (hata ukirefresh ukurasa, itabaki kwenye lugha hiyo).
+
+Futa code yote kwenye file lako la **`index.html`**, kisha paste hii hapa chini:
+
+```html
 <!DOCTYPE html>
 <html lang="sw">
 <head>
@@ -28,7 +37,7 @@
     
     :root {
       --bg-app: #FFF5F8;
-      --bg-card: #FFFFFF; /* Nyepesi kwa simu */
+      --bg-card: #FFFFFF;
       --ink: #331A22;
       --ink-muted: #805E6A;
       --wine: #5D0E24;
@@ -45,7 +54,7 @@
       --font-script: 'Great Vibes', cursive;
       --font-sans: 'Outfit', sans-serif;
       --radius: 20px;
-      --shadow-app: 0 6px 20px rgba(229, 154, 184, 0.15); /* Nyepesi */
+      --shadow-app: 0 6px 20px rgba(229, 154, 184, 0.15);
     }
 
     body {
@@ -61,7 +70,7 @@
       position: relative;
     }
 
-    /* FLOATING HEARTS BACKGROUND (Nyepesi) */
+    /* FLOATING HEARTS BACKGROUND */
     .hearts-bg {
       position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; overflow: hidden;
     }
@@ -74,7 +83,6 @@
     .heart:nth-child(2) { left: 50%; animation-duration: 15s; animation-delay: 4s; font-size: 1rem; }
     .heart:nth-child(3) { left: 85%; animation-duration: 13s; animation-delay: 2s; font-size: 1.5rem; }
     
-    /* Nimeondoa rotate(360deg) ili kupunguza matumizi ya GPU */
     @keyframes floatUp {
       0% { transform: translateY(0); opacity: 0; }
       20% { opacity: 0.4; }
@@ -89,16 +97,25 @@
     .section { padding: 40px 0; scroll-margin-top: 60px; }
     .text-center { text-align: center; }
 
-    /* APP HEADER (Imeondolewa Backdrop filter) */
+    /* APP HEADER */
     .app-header {
       position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      background: var(--bg-app); /* Rangi safi */
+      background: var(--bg-app);
       padding: 12px 20px; padding-top: calc(12px + env(safe-area-inset-top));
       display: flex; justify-content: space-between; align-items: center;
       border-bottom: 1px solid var(--border);
     }
+    .header-left { display: flex; align-items: center; gap: 10px; }
     .header-title { font-family: var(--font-serif); font-size: 1.2rem; font-weight: 700; color: var(--wine); }
     .header-badge { font-size: 0.7rem; background: var(--gold-light); color: var(--wine); padding: 4px 12px; border-radius: 20px; font-weight: 600; border: 1px solid var(--gold); }
+    
+    /* LANGUAGE TOGGLE BUTTON */
+    .lang-btn { 
+      background: transparent; color: var(--wine); border: 1px solid var(--wine); 
+      padding: 5px 12px; border-radius: 20px; font-weight: 700; font-size: 0.75rem; 
+      cursor: pointer; transition: background 0.2s; margin-left: auto;
+    }
+    .lang-btn:hover { background: var(--wine); color: #fff; }
 
     /* TYPOGRAPHY */
     h1, h2, h3, h4 { font-family: var(--font-serif); font-weight: 600; color: var(--wine); }
@@ -140,10 +157,9 @@
       border-radius: 80px 80px 20px 20px;
       pointer-events: none; 
       -webkit-user-drag: none;
-      transition: filter 0.5s ease, transform 0.5s ease; /* Nyepesi */
+      transition: filter 0.5s ease, transform 0.5s ease;
     }
 
-    /* BLUR IME PUNGUIZWA */
     .tracey-pic {
       filter: blur(15px) grayscale(100%); 
       transform: scale(1.1);
@@ -154,10 +170,9 @@
       transform: scale(1.1) !important;
     }
 
-    /* LOCK OVERLAY (Imeondolewa backdrop-filter) */
     .lock-overlay {
       position: absolute; inset: 0;
-      background: rgba(93, 14, 36, 0.9); /* Solid semi-transparent */
+      background: rgba(93, 14, 36, 0.9);
       display: flex; flex-direction: column; justify-content: center; align-items: center;
       padding: 15px; text-align: center;
       border-radius: 80px 80px 20px 20px;
@@ -282,7 +297,6 @@
     .btn-outline { display: inline-flex; align-items: center; gap: 8px; background: transparent; color: var(--rose); border: 1px solid var(--rose); padding: 14px 28px; border-radius: 30px; font-weight: 600; font-size: 0.95rem; text-decoration: none; transition: background 0.2s; cursor: pointer; }
     .btn-outline:hover { background: rgba(229, 154, 184, 0.1); }
 
-    /* BOTTOM NAV (Nyepesi) */
     .bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 1000;
       background: #ffffff; border-top: 1px solid var(--border);
@@ -315,14 +329,18 @@
 
   <!-- APP HEADER -->
   <header class='app-header'>
-    <div class='header-title'>J & T</div>
-    <div class='header-badge'>27.12.2026</div>
+    <div class='header-left'>
+      <div class='header-title'>J & T</div>
+      <div class='header-badge'>27.12.2026</div>
+    </div>
+    <!-- KITUFE CHA KUBADILISHA LUGHA -->
+    <button class='lang-btn' id='lang-toggle' onclick='toggleLanguage()'>EN</button>
   </header>
 
   <!-- VIEW: HOME -->
   <section class='hero' id='home'>
     <div class='app-container'>
-      <span class='eyebrow reveal'>Sherehe ya Mapenzi</span>
+      <span class='eyebrow reveal' data-i18n="heroEyebrow">Sherehe ya Mapenzi</span>
       
       <!-- PICHA ZA WANAOFAHANA -->
       <div class='couple-photos reveal' style='transition-delay: 0.1s;'>
@@ -338,32 +356,32 @@
           <!-- SEHEMU YA CODE -->
           <div class='lock-overlay' id='tracey-lock'>
             <div class='lock-icon'>🔒</div>
-            <div class='lock-text'>Picha imefichwa.<br/>Ingiza Code ya Mchango.</div>
+            <div class='lock-text' data-i18n="lockText">Picha imefichwa.<br/>Ingiza Code ya Mchango.</div>
             <input autocomplete='off' class='code-input' id='code-input' placeholder='CODE...' type='password'/>
-            <button class='unlock-btn' onclick="unlockTracey()">Fungua</button>
+            <button class='unlock-btn' onclick="unlockTracey()" data-i18n="unlockBtn">Fungua</button>
           </div>
         </div>
       </div>
 
       <h1 class='hero-names reveal' style='transition-delay: 0.2s;'>
         <span class='name-text'>Julius Sangawe</span>
-        <span class='name-amp'>na</span>
+        <span class='name-amp' data-i18n="nameAmp">na</span>
         <span class='name-text'>Tracey Laizer</span>
       </h1>
 
       <div class='date-pill reveal' style='transition-delay: 0.3s;'>
         <svg fill='none' height='16' stroke='currentColor' stroke-width='2' viewBox='0 0 24 24' width='16'><rect height='18' rx='2' ry='2' width='18' x='3' y='4'/><line x1='16' x2='16' y1='2' y2='6'/><line x1='8' x2='8' y1='2' y2='6'/><line x1='3' x2='21' y1='10' y2='10'/></svg>
-        27 Desemba 2026
+        <span data-i18n="dateText">27 Desemba 2026</span>
       </div>
 
       <!-- COUNTDOWN KATIKATI KABISA -->
       <div class='countdown-container reveal' style='transition-delay: 0.4s;'>
-        <div class='countdown-label'>Siku Zilizosalia</div>
+        <div class='countdown-label' data-i18n="daysLeft">Siku Zilizosalia</div>
         <div class='countdown'>
-          <div class='cd-box'><b id='cd-d'>00</b><small>Siku</small></div>
-          <div class='cd-box'><b id='cd-h'>00</b><small>Saa</small></div>
-          <div class='cd-box'><b id='cd-m'>00</b><small>Dakika</small></div>
-          <div class='cd-box'><b id='cd-s'>00</b><small>Sekunde</small></div>
+          <div class='cd-box'><b id='cd-d'>00</b><small data-i18n="cdDays">Siku</small></div>
+          <div class='cd-box'><b id='cd-h'>00</b><small data-i18n="cdHours">Saa</small></div>
+          <div class='cd-box'><b id='cd-m'>00</b><small data-i18n="cdMins">Dakika</small></div>
+          <div class='cd-box'><b id='cd-s'>00</b><small data-i18n="cdSecs">Sekunde</small></div>
         </div>
       </div>
     </div>
@@ -372,15 +390,15 @@
   <div class='app-container'>
     <!-- MWALIKO -->
     <div class='card reveal'>
-      <p class='invite-quote'>“Upendo ni mchango mkubwa kuliko wote.”</p>
-      <p class='invite-text'>
+      <p class='invite-quote' data-i18n="inviteQuote">“Upendo ni mchango mkubwa kuliko wote.”</p>
+      <p class='invite-text' data-i18n="inviteText1">
         Kwa upendo na heshima, Familia ya <strong>Henry Sangawe</strong> inapenda kuwaalika ndugu, jamaa, na marafiki kushirikiana nasi katika kufanikisha maandalizi ya harusi ya kijana wetu mpendwa <strong>Julius Sangawe</strong> na mchumba wake <strong>Tracey Laizer</strong>.
       </p>
-      <p class='invite-text'>
+      <p class='invite-text' data-i18n="inviteText2">
         Ushiriki wako ni sehemu muhimu ya kufanikisha siku hii. Tunakukaribisha kwa mikono miwili kuwa sehemu ya safari hii ya furaha na mapenzi.
       </p>
       <div class='invite-sign'>
-        Kwa heshima na upendo,<br/>
+        <span data-i18n="inviteSign1">Kwa heshima na upendo,</span><br/>
         <b>Familia ya Henry Sangawe</b>
       </div>
     </div>
@@ -388,8 +406,8 @@
     <!-- MCHANGO / M-PESA -->
     <div class='section' id='changia'>
       <div class='text-center reveal' style='margin-bottom: 24px;'>
-        <span class='eyebrow'>Tuma Zawadi</span>
-        <h2 class='section-title'>Mchango wa Upendo</h2>
+        <span class='eyebrow' data-i18n="payEyebrow">Tuma Zawadi</span>
+        <h2 class='section-title' data-i18n="payTitle">Mchango wa Upendo</h2>
       </div>
 
       <div class='pay-card reveal'>
@@ -401,7 +419,7 @@
         <!-- NAMBA INA KITUFE CHA COPY -->
         <div class='pay-field clickable' onclick="copyText('0725970589', this)">
           <div>
-            <span class='pay-label'>Namba ya Simu</span>
+            <span class='pay-label' data-i18n="phoneLabel">Namba ya Simu</span>
             <div class='pay-value'>0725 970 589</div>
           </div>
           <div class='copy-icon'>
@@ -412,39 +430,39 @@
         <!-- JINA HALINA KITUFE CHA COPY -->
         <div class='pay-field'>
           <div>
-            <span class='pay-label'>Jina la Mpokeaji</span>
+            <span class='pay-label' data-i18n="nameLabel">Jina la Mpokeaji</span>
             <div class='pay-value'>Julius Sangawe</div>
           </div>
         </div>
 
         <div class='deadline'>
           <svg fill='none' height='14' stroke='currentColor' stroke-width='2' viewBox='0 0 24 24' width='14'><circle cx='12' cy='12' r='10'/><polyline points='12 6 12 12 16 14'/></svg>
-          Mwisho: <strong>22 Desemba 2026</strong>
+          <span data-i18n="deadlineLabel">Mwisho:</span> <strong>22 Desemba 2026</strong>
         </div>
       </div>
 
       <!-- MAELEKEZO -->
       <div class='card reveal' style='margin-top: 16px;'>
-        <h4 style='font-family: var(--font-sans); font-size: 1rem; margin-bottom: 16px; color: var(--wine);'>Jinsi ya Kuchangia</h4>
+        <h4 style='font-family: var(--font-sans); font-size: 1rem; margin-bottom: 16px; color: var(--wine);' data-i18n="howToTitle">Jinsi ya Kuchangia</h4>
         <div class='step-item'>
           <div class='step-num'>1</div>
-          <div class='step-text'>Gusa kisanduku cha namba hapo juu ili kunakili.</div>
+          <div class='step-text' data-i18n="step1">Gusa kisanduku cha namba hapo juu ili kunakili.</div>
         </div>
         <div class='step-item'>
           <div class='step-num'>2</div>
-          <div class='step-text'>Nenda kwenye <strong>M-Pesa &#8594; Tuma Pesa</strong>.</div>
+          <div class='step-text' data-i18n="step2">Nenda kwenye <strong>M-Pesa &#8594; Tuma Pesa</strong>.</div>
         </div>
         <div class='step-item'>
           <div class='step-num'>3</div>
-          <div class='step-text'>Weka namba kwa usahihi hakikisha Jina limetoka <strong>Julius Sangawe</strong>.</div>
+          <div class='step-text' data-i18n="step3">Weka namba kwa usahihi hakikisha Jina limetoka <strong>Julius Sangawe</strong>.</div>
         </div>
         <div class='step-item'>
           <div class='step-num'>4</div>
-          <div class='step-text'>Weka kiasi kisha maliza kwa kulipa.</div>
+          <div class='step-text' data-i18n="step4">Weka kiasi kisha maliza kwa kulipa.</div>
         </div>
         <div class='step-item'>
           <div class='step-num'>5</div>
-          <div class='step-text'>Hongera sana! Asante kwa support yako nicheki DM kwa ajili ya code kumuona mke wetu.</div>
+          <div class='step-text' data-i18n="step5">Hongera sana! Asante kwa support yako nicheki DM kwa ajili ya code kumuona mke wetu.</div>
         </div>
       </div>
     </div>
@@ -452,20 +470,20 @@
     <!-- MAENDELEO -->
     <div class='section'>
       <div class='text-center reveal' style='margin-bottom: 24px;'>
-        <span class='eyebrow'>Maendeleo</span>
-        <h2 class='section-title'>Hali ya Mchango</h2>
+        <span class='eyebrow' data-i18n="progressEyebrow">Maendeleo</span>
+        <h2 class='section-title' data-i18n="progressTitle">Hali ya Mchango</h2>
       </div>
 
       <div class='stats-grid reveal'>
-        <div class='stat-box'><b id='stat-count'>0</b><small>Wachangiaji</small></div>
-        <div class='stat-box'><b id='stat-done' style='color: var(--green);'>TZS 0</b><small>Imekamilika</small></div>
-        <div class='stat-box'><b id='stat-pledge' style='color: var(--amber);'>TZS 0</b><small>Ahadi</small></div>
-        <div class='stat-box'><b id='stat-total'>TZS 0</b><small>Jumla</small></div>
+        <div class='stat-box'><b id='stat-count'>0</b><small data-i18n="statContributors">Wachangiaji</small></div>
+        <div class='stat-box'><b id='stat-done' style='color: var(--green);'>TZS 0</b><small data-i18n="statCompleted">Imekamilika</small></div>
+        <div class='stat-box'><b id='stat-pledge' style='color: var(--amber);'>TZS 0</b><small data-i18n="statPledges">Ahadi</small></div>
+        <div class='stat-box'><b id='stat-total'>TZS 0</b><small data-i18n="statTotal">Jumla</small></div>
       </div>
 
       <div class='progress-box reveal'>
         <div class='progress-top'>
-          <span>Ahadi Zilizokamilika</span>
+          <span data-i18n="progressLabel">Ahadi Zilizokamilika</span>
           <span id='progress-label' style='color: var(--wine);'>0%</span>
         </div>
         <div class='progress-track'>
@@ -477,20 +495,20 @@
     <!-- ORODHA -->
     <div class='section' id='orodha'>
       <div class='text-center reveal' style='margin-bottom: 24px;'>
-        <span class='eyebrow'>Orodha</span>
-        <h2 class='section-title'>Wachangiaji</h2>
+        <span class='eyebrow' data-i18n="listEyebrow">Orodha</span>
+        <h2 class='section-title' data-i18n="listTitle">Wachangiaji</h2>
       </div>
 
       <!-- LEGEND: MAELEZO YA ALAMA -->
       <div class='status-legend reveal'>
-        <div class='legend-item'><span>&#9989;</span> Amekamilisha</div>
-        <div class='legend-item'><span>🅰&#65039;</span> Ameahidi</div>
-        <div class='legend-item'><span>&#9203;</span> Bado</div>
+        <div class='legend-item'><span>&#9989;</span> <span data-i18n="legendDone">Amekamilisha</span></div>
+        <div class='legend-item'><span>🅰&#65039;</span> <span data-i18n="legendPledge">Ameahidi</span></div>
+        <div class='legend-item'><span>&#9203;</span> <span data-i18n="legendPending">Bado</span></div>
       </div>
 
       <div class='search-bar reveal'>
         <svg viewBox='0 0 24 24'><circle cx='11' cy='11' r='7'/><path d='m20 20-3.5-3.5'/></svg>
-        <input autocomplete='off' id='search' placeholder='Tafuta jina...' type='search'/>
+        <input autocomplete='off' id='search' placeholder='Tafuta jina...' type='search' data-i18n-placeholder="searchPlaceholder"/>
       </div>
 
       <div id='people'></div>
@@ -499,19 +517,19 @@
     <!-- SHUKRANI & SHARE BUTTONS -->
     <div class='section' id='shukrani'>
       <div class='thanks-card reveal'>
-        <h2>Shukrani za Dhati</h2>
-        <p>Familia ya <b>Henry Sangawe</b> inatoa shukrani za dhati kwa kila mmoja anayeguswa na kufanikisha maandalizi haya.</p>
-        <p>Mungu awabariki sana na awajalie afya, amani na mafanikio.</p>
+        <h2 data-i18n="thanksTitle">Shukrani za Dhati</h2>
+        <p data-i18n="thanksText1">Familia ya <b>Henry Sangawe</b> inatoa shukrani za dhati kwa kila mmoja anayeguswa na kufanikisha maandalizi haya.</p>
+        <p data-i18n="thanksText2">Mungu awabariki sana na awajalie afya, amani na mafanikio.</p>
         
         <!-- VITUFE VYA KUSHARE -->
         <div class='thanks-actions'>
-          <a class='btn-primary' href='https://wa.me/?text=Mchango%20wa%20Harusi%20ya%20Julius%20Sangawe%20na%20Tracey%20Laizer%20-%2027%20Desemba%202026.%20M-Pesa%3A%200725970589%20(Julius%20Sangawe)' rel='noopener' target='_blank'>
+          <a class='btn-primary' href='https://wa.me/?text=Mchango%20wa%20Harusi%20ya%20Julius%20Sangawe%20na%20Tracey%20Laizer%20-%2027%20Desemba%202026.%20M-Pesa%3A%200725970589%20(Julius%20Sangawe)' rel='noopener' target='_blank' id='share-wa-btn'>
             <svg fill='currentColor' height='20' viewBox='0 0 24 24' width='20'><path d='M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.13c-.24.68-1.4 1.31-1.94 1.36-.5.05-.96.23-3.24-.68-2.73-1.08-4.46-3.87-4.6-4.05-.14-.18-1.1-1.46-1.1-2.78 0-1.32.69-1.97.94-2.24.24-.27.53-.34.71-.34.18 0 .36 0 .51.01.16.01.38-.06.6.46.23.55.78 1.9.85 2.04.07.14.11.31.02.5-.09.18-.14.3-.27.46-.14.16-.29.36-.41.48-.14.14-.28.29-.12.57.16.27.72 1.19 1.55 1.93 1.06.95 1.96 1.24 2.23 1.38.27.14.43.12.59-.07.16-.18.68-.79.86-1.06.18-.27.36-.23.61-.14.25.09 1.6.76 1.87.9.27.14.45.2.52.32.07.11.07.68-.17 1.36z'/></svg>
-            Share WhatsApp
+            <span data-i18n="shareWA">Share WhatsApp</span>
           </a>
           <button class='btn-outline' onclick="sharePage()">
             <svg fill='none' height='20' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' viewBox='0 0 24 24' width='20'><circle cx='18' cy='5' r='3'/><circle cx='6' cy='12' r='3'/><circle cx='18' cy='19' r='3'/><path d='m8.6 13.5 6.8 3.9M15.4 6.6l-6.8 3.9'/></svg>
-            Share Ukurasa
+            <span data-i18n="sharePage">Share Ukurasa</span>
           </button>
         </div>
       </div>
@@ -522,19 +540,19 @@
   <nav class='bottom-nav'>
     <a class='nav-item active' href='#home' onclick="setActive(this)">
       <svg viewBox='0 0 24 24'><path d='M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'/><polyline points='9 22 9 12 15 12 15 22'/></svg>
-      <span>Nyumbani</span>
+      <span data-i18n="navHome">Nyumbani</span>
     </a>
     <a class='nav-item' href='#changia' onclick="setActive(this)">
       <svg viewBox='0 0 24 24'><rect height='14' rx='2' width='20' x='2' y='5'/><line x1='2' x2='22' y1='10' y2='10'/></svg>
-      <span>Mchango</span>
+      <span data-i18n="navContribute">Mchango</span>
     </a>
     <a class='nav-item' href='#orodha' onclick="setActive(this)">
       <svg viewBox='0 0 24 24'><path d='M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2'/><circle cx='9' cy='7' r='4'/><path d='M23 21v-2a4 4 0 0 0-3-3.87'/><path d='M16 3.13a4 4 0 0 1 0 7.75'/></svg>
-      <span>Orodha</span>
+      <span data-i18n="navList">Orodha</span>
     </a>
     <button class='nav-item' onclick="sharePage()">
       <svg viewBox='0 0 24 24'><circle cx='18' cy='5' r='3'/><circle cx='6' cy='12' r='3'/><circle cx='18' cy='19' r='3'/><path d='m8.6 13.5 6.8 3.9M15.4 6.6l-6.8 3.9'/></svg>
-      <span>Share</span>
+      <span data-i18n="navShare">Share</span>
     </button>
   </nav>
 
@@ -544,6 +562,173 @@
   </div>
 
   <script>
+    // ==========================================
+    // TRANSLATIONS DICTIONARY
+    // ==========================================
+    const translations = {
+      sw: {
+        heroEyebrow: "Sherehe ya Mapenzi",
+        lockText: "Picha imefichwa.<br/>Ingiza Code ya Mchango.",
+        unlockBtn: "Fungua",
+        nameAmp: "na",
+        dateText: "27 Desemba 2026",
+        daysLeft: "Siku Zilizosalia",
+        cdDays: "Siku",
+        cdHours: "Saa",
+        cdMins: "Dakika",
+        cdSecs: "Sekunde",
+        inviteQuote: "“Upendo ni mchango mkubwa kuliko wote.”",
+        inviteText1: "Kwa upendo na heshima, Familia ya <strong>Henry Sangawe</strong> inapenda kuwaalika ndugu, jamaa, na marafiki kushirikiana nasi katika kufanikisha maandalizi ya harusi ya kijana wetu mpendwa <strong>Julius Sangawe</strong> na mchumba wake <strong>Tracey Laizer</strong>.",
+        inviteText2: "Ushiriki wako ni sehemu muhimu ya kufanikisha siku hii. Tunakukaribisha kwa mikono miwili kuwa sehemu ya safari hii ya furaha na mapenzi.",
+        inviteSign1: "Kwa heshima na upendo,",
+        payEyebrow: "Tuma Zawadi",
+        payTitle: "Mchango wa Upendo",
+        phoneLabel: "Namba ya Simu",
+        nameLabel: "Jina la Mpokeaji",
+        deadlineLabel: "Mwisho:",
+        howToTitle: "Jinsi ya Kuchangia",
+        step1: "Gusa kisanduku cha namba hapo juu ili kunakili.",
+        step2: "Nenda kwenye <strong>M-Pesa &#8594; Tuma Pesa</strong>.",
+        step3: "Weka namba kwa usahihi hakikisha Jina limetoka <strong>Julius Sangawe</strong>.",
+        step4: "Weka kiasi kisha maliza kwa kulipa.",
+        step5: "Hongera sana! Asante kwa support yako nicheki DM kwa ajili ya code kumuona mke wetu.",
+        progressEyebrow: "Maendeleo",
+        progressTitle: "Hali ya Mchango",
+        statContributors: "Wachangiaji",
+        statCompleted: "Imekamilika",
+        statPledges: "Ahadi",
+        statTotal: "Jumla",
+        progressLabel: "Ahadi Zilizokamilika",
+        listEyebrow: "Orodha",
+        listTitle: "Wachangiaji",
+        legendDone: "Amekamilisha",
+        legendPledge: "Ameahidi",
+        legendPending: "Bado",
+        searchPlaceholder: "Tafuta jina...",
+        thanksTitle: "Shukrani za Dhati",
+        thanksText1: "Familia ya <b>Henry Sangawe</b> inatoa shukrani za dhati kwa kila mmoja anayeguswa na kufanikisha maandalizi haya.",
+        thanksText2: "Mungu awabariki sana na awajalie afya, amani na mafanikio.",
+        shareWA: "Share WhatsApp",
+        sharePage: "Share Ukurasa",
+        navHome: "Nyumbani",
+        navContribute: "Mchango",
+        navList: "Orodha",
+        navShare: "Share",
+        // Dynamic text for JS
+        bado: "Bado",
+        imenakiliwa: "Imenakiliwa:",
+        codeTumika: "Code hii tayari imetumika! Omba nyingine kwa Julius.",
+        pichaFunguliwa: "Hongera! Picha imefunguliwa kwa dakika 10 🎉",
+        codeSahihi: "Code si sahihi. Jaribu tena!",
+        mudaUmekwisha: "Muda wa kuona picha umekwisha! (Dakika 10)",
+        kiungoNakili: "Kiungo kimenakiliwa! Unaweza ku-share mwenyewe.",
+        nakiliBar: "Nakili kiungo kwenye address bar.",
+        shareTitle: "Mchango wa Harusi — Julius & Tracey",
+        shareText: "Tushirikiane kufanikisha harusi ya Julius Sangawe na Tracey Laizer — 27 Desemba 2026. M-Pesa: 0725970589 (Julius Sangawe)."
+      },
+      en: {
+        heroEyebrow: "Celebration of Love",
+        lockText: "Photo is locked.<br/>Enter Contribution Code.",
+        unlockBtn: "Unlock",
+        nameAmp: "&",
+        dateText: "27 December 2026",
+        daysLeft: "Days Remaining",
+        cdDays: "Days",
+        cdHours: "Hours",
+        cdMins: "Minutes",
+        cdSecs: "Seconds",
+        inviteQuote: "“Love is the greatest contribution of all.”",
+        inviteText1: "With love and respect, the family of <strong>Henry Sangawe</strong> invites relatives, friends, and well-wishers to join us in making preparations for the wedding of our beloved son <strong>Julius Sangawe</strong> and his bride <strong>Tracey Laizer</strong>.",
+        inviteText2: "Your participation is a vital part of making this day a success. We welcome you with open arms to be part of this joyful and loving journey.",
+        inviteSign1: "With respect and love,",
+        payEyebrow: "Send Gift",
+        payTitle: "Love Contribution",
+        phoneLabel: "Phone Number",
+        nameLabel: "Recipient Name",
+        deadlineLabel: "Deadline:",
+        howToTitle: "How to Contribute",
+        step1: "Tap the number box above to copy.",
+        step2: "Go to <strong>M-Pesa &#8594; Send Money</strong>.",
+        step3: "Enter the number correctly and ensure the name is <strong>Julius Sangawe</strong>.",
+        step4: "Enter the amount and complete the payment.",
+        step5: "Congratulations! Thank you for your support, DM me for the code to see our wife.",
+        progressEyebrow: "Progress",
+        progressTitle: "Contribution Status",
+        statContributors: "Contributors",
+        statCompleted: "Completed",
+        statPledges: "Pledges",
+        statTotal: "Total",
+        progressLabel: "Completed Pledges",
+        listEyebrow: "List",
+        listTitle: "Contributors",
+        legendDone: "Completed",
+        legendPledge: "Pledged",
+        legendPending: "Pending",
+        searchPlaceholder: "Search name...",
+        thanksTitle: "Heartfelt Thanks",
+        thanksText1: "The family of <b>Henry Sangawe</b> gives heartfelt thanks to everyone touched and involved in making these preparations happen.",
+        thanksText2: "May God bless you abundantly and grant you health, peace, and success.",
+        shareWA: "Share WhatsApp",
+        sharePage: "Share Page",
+        navHome: "Home",
+        navContribute: "Contribute",
+        navList: "List",
+        navShare: "Share",
+        // Dynamic text for JS
+        bado: "Pending",
+        imenakiliwa: "Copied:",
+        codeTumika: "This code has already been used! Ask Julius for another one.",
+        pichaFunguliwa: "Congratulations! Photo unlocked for 10 minutes 🎉",
+        codeSahihi: "Incorrect code. Please try again!",
+        mudaUmekwisha: "Photo viewing time has ended! (10 Minutes)",
+        kiungoNakili: "Link copied! You can share it yourself.",
+        nakiliBar: "Copy the link in the address bar.",
+        shareTitle: "Wedding Contribution — Julius & Tracey",
+        shareText: "Let's come together for the wedding of Julius Sangawe & Tracey Laizer — 27 December 2026. M-Pesa: 0725970589 (Julius Sangawe)."
+      }
+    };
+
+    let currentLang = localStorage.getItem('site_lang') || 'sw';
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem('site_lang', lang);
+
+      // Tafsiri maandishi yote (HTML Elements)
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if(translations[lang] && translations[lang][key]) {
+          el.innerHTML = translations[lang][key];
+        }
+      });
+
+      // Tafsiri Placeholders (Search input)
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if(translations[lang] && translations[lang][key]) {
+          el.placeholder = translations[lang][key];
+        }
+      });
+
+      // Badilisha kitufe cha lugha
+      const toggleBtn = document.getElementById('lang-toggle');
+      toggleBtn.textContent = lang === 'sw' ? 'EN' : 'SW';
+
+      // Update Dynamic Elements
+      renderPeople($('#search').value);
+      
+      // Update WhatsApp Share Link
+      const waText = encodeURIComponent(translations[lang].shareText);
+      document.getElementById('share-wa-btn').href = `https://wa.me/?text=${waText}`;
+    }
+
+    function toggleLanguage() {
+      setLanguage(currentLang === 'sw' ? 'en' : 'sw');
+    }
+
+    // ==========================================
+    // DATA & CORE LOGIC
+    // ==========================================
     const VALID_CODES = [
       "A7B9C2D4", "E5F8G1H3", "J6K9L2M4", "N8P1Q3R5", "S7T9U2V4", "W6X8Y1Z3", "B4C7D9E2", "F5G8H1J3", "K6L9M2N4", "P8Q1R3S5",
       "T7U9V2W4", "X6Y8Z1A3", "C4D7E9F2", "G5H8J1K3", "L6M9N2P4", "Q8R1S3T5", "U7V9W2X4", "Y6Z8A1B3", "D4E7F9G2", "H5J8K1L3",
@@ -589,7 +774,6 @@
     ];
 
     const TAREHE_HARUSI = new Date("2026-12-27T00:00:00+03:00").getTime();
-    const BADGE = { done: "✅", pledge: "🅰️", pending: "⏳" };
     const UNLOCK_DURATION = 10 * 60 * 1000; 
 
     const fmt = (n) => "TZS " + Number(n).toLocaleString("en-US");
@@ -598,6 +782,9 @@
     let lockTimer;
 
     window.addEventListener('load', () => {
+      // Set Language on load
+      setLanguage(currentLang);
+
       const unlockTime = localStorage.getItem('tracey_unlock_time');
       if (unlockTime) {
         const timePassed = Date.now() - parseInt(unlockTime);
@@ -610,20 +797,15 @@
       }
     });
 
-    window.addEventListener('blur', () => {
-      document.body.classList.add('window-blurred');
-    });
-
-    window.addEventListener('focus', () => {
-      document.body.classList.remove('window-blurred');
-    });
+    window.addEventListener('blur', () => { document.body.classList.add('window-blurred'); });
+    window.addEventListener('focus', () => { document.body.classList.remove('window-blurred'); });
 
     document.addEventListener("keyup", function (e) {
       if (e.key === "PrintScreen" || (e.ctrlKey && e.key === "p")) {
         navigator.clipboard.writeText(""); 
         document.body.classList.add('window-blurred');
         setTimeout(() => document.body.classList.remove('window-blurred'), 1500);
-        alert("Kuchukua picha ya skrini kumezuiwa kwa ajili ya faragha!");
+        alert("Screenshot blocked for privacy! / Kuchukua picha ya skrini kumezuiwa!");
       }
     });
 
@@ -636,7 +818,7 @@
       if (usedCodes.includes(enteredCode)) {
         input.classList.add("shake");
         input.style.borderColor = "red";
-        showToast("Code hii tayari imetumika! Omba nyingine kwa Julius.");
+        showToast(translations[currentLang].codeTumika);
         
         setTimeout(() => {
           input.classList.remove("shake");
@@ -646,12 +828,11 @@
       }
 
       if (VALID_CODES.includes(enteredCode)) {
-        
         usedCodes.push(enteredCode);
         localStorage.setItem('used_mchango_codes', JSON.stringify(usedCodes));
 
         applyUnlock();
-        showToast("Hongera! Picha imefunguliwa kwa dakika 10 🎉");
+        showToast(translations[currentLang].pichaFunguliwa);
         
         localStorage.setItem('tracey_unlock_time', Date.now());
         startLockTimer(UNLOCK_DURATION);
@@ -659,7 +840,7 @@
       } else {
         input.classList.add("shake");
         input.style.borderColor = "red";
-        showToast("Code si sahihi. Jaribu tena!");
+        showToast(translations[currentLang].codeSahihi);
         
         setTimeout(() => {
           input.classList.remove("shake");
@@ -684,26 +865,26 @@
       clearTimeout(lockTimer);
       lockTimer = setTimeout(() => {
         lockImage();
-        showToast("Muda wa kuona picha umekwisha! (Dakika 10)");
+        showToast(translations[currentLang].mudaUmekwisha);
       }, duration);
     }
 
     function sharePage() {
       const shareData = {
-        title: "Mchango wa Harusi — Julius & Tracey",
-        text: "Tushirikiane kufanikisha harusi ya Julius Sangawe na Tracey Laizer — 27 Desemba 2026. M-Pesa: 0725970589 (Julius Sangawe).",
+        title: translations[currentLang].shareTitle,
+        text: translations[currentLang].shareText,
         url: window.location.href
       };
 
       if (navigator.share) {
         navigator.share(shareData).catch((err) => {
-          console.log("Share imekataliwa au haijaungwa mkono.", err);
+          console.log("Share cancelled", err);
         });
       } else {
         navigator.clipboard.writeText(shareData.text + " " + shareData.url).then(() => {
-          showToast("Kiungo kimenakiliwa! Unaweza ku-share mwenyewe.");
+          showToast(translations[currentLang].kiungoNakili);
         }).catch(() => {
-          showToast("Nakili kiungo kwenye address bar.");
+          showToast(translations[currentLang].nakiliBar);
         });
       }
     }
@@ -734,13 +915,13 @@
       const peopleEl = $("#people");
 
       if (!data.length) {
-        peopleEl.innerHTML = `<div style="text-align: center; padding: 30px; color: var(--ink-muted);">Jina halijapatikana</div>`;
+        peopleEl.innerHTML = `<div style="text-align: center; padding: 30px; color: var(--ink-muted);">Not found / Haijapatikana</div>`;
         return;
       }
 
       peopleEl.innerHTML = data.map((m, i) => {
-        const icon = BADGE[m.hali] || BADGE.pending;
-        const kiasi = m.kiasi > 0 ? `<strong>${fmt(m.kiasi)}</strong>` : `<span style="color:#aaa">Bado</span>`;
+        const icon = m.hali === "done" ? "✅" : (m.hali === "pledge" ? "🅰️" : "⏳");
+        const kiasi = m.kiasi > 0 ? `<strong>${fmt(m.kiasi)}</strong>` : `<span style="color:#aaa">${translations[currentLang].bado}</span>`;
         const initials = getInitials(m.jina);
         
         return `
@@ -792,14 +973,9 @@
       document.getElementById('cd-s').textContent = pad(s % 60);
     }
 
-    // MFUMO WA KOPI ULIOREKEBISHWA (Instant Feedback)
     function copyText(text, element) {
       if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text).then(() => {
-          showCopySuccess(text, element);
-        }).catch(err => {
-          fallbackCopyTextToClipboard(text, element);
-        });
+        navigator.clipboard.writeText(text).then(() => { showCopySuccess(text, element); }).catch(err => { fallbackCopyTextToClipboard(text, element); });
       } else {
         fallbackCopyTextToClipboard(text, element);
       }
@@ -807,36 +983,23 @@
 
     function fallbackCopyTextToClipboard(text, element) {
       var textArea = document.createElement("textarea");
-      textArea.value = text;
-      textArea.style.top = "0";
-      textArea.style.left = "0";
-      textArea.style.position = "fixed";
-      textArea.style.opacity = "0";
-      document.body.appendChild(textArea);
-      textArea.focus();
-      textArea.select();
-
+      textArea.value = text; textArea.style.position = "fixed"; textArea.style.opacity = "0";
+      document.body.appendChild(textArea); textArea.focus(); textArea.select();
       try {
         var successful = document.execCommand('copy');
-        if (successful) {
-          showCopySuccess(text, element);
-        }
-      } catch (err) {
-        console.error('Fallback: Oops, unable to copy', err);
-      }
+        if (successful) { showCopySuccess(text, element); }
+      } catch (err) { console.error('Fallback: unable to copy', err); }
       document.body.removeChild(textArea);
     }
 
     function showCopySuccess(text, element) {
-      showToast("Imenakiliwa: " + text);
+      showToast(translations[currentLang].imenakiliwa + " " + text);
       const iconBox = element.querySelector('.copy-icon');
       if (!iconBox) return;
       
-      // Badilisha rangi kuwa Green haraka
       iconBox.style.background = "var(--green)";
       iconBox.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>';
       
-      // Rudisha kwenye rangi ya mwanzo baada ya sekunde 1.5 (Sio 2 kama mwanzo ili isisue)
       setTimeout(() => {
         iconBox.style.background = "var(--gold)";
         iconBox.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>';
@@ -868,6 +1031,7 @@
     }, { threshold: 0.1 });
     document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 
+    // INIT
     renderPeople();
     renderStats();
     tick();
@@ -875,3 +1039,4 @@
   </script>
 </body>
 </html>
+```
