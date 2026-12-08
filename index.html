@@ -60,6 +60,7 @@
       padding-bottom: calc(80px + env(safe-area-inset-bottom));
       user-select: none; 
       -webkit-user-select: none;
+      -webkit-touch-callout: none; /* Kizuia menyu ya kusave kwa simu */
       position: relative;
     }
 
@@ -150,17 +151,24 @@
       border-radius: 80px 80px 20px 20px;
       pointer-events: none; 
       -webkit-user-drag: none;
-      transition: filter 0.5s ease, transform 0.5s ease;
+      transition: filter 0.5s ease, transform 0.5s ease, opacity 0.3s ease;
     }
 
+    /* Picha ya Tracey inaanza ikiwa haipo (Tupu) */
     .tracey-pic {
-      filter: blur(15px) grayscale(100%); 
-      transform: scale(1.1);
+      opacity: 0; 
     }
     
+    /* Picha inapofunguliwa */
+    .photo-frame.unlocked .tracey-pic {
+      opacity: 1;
+      filter: blur(0px) grayscale(0%);
+      transform: scale(1);
+    }
+
+    /* Kufifia unapotoka nje (Anti-Screenshot) */
     body.window-blurred .photo-frame.unlocked .tracey-pic {
-      filter: blur(15px) grayscale(100%) !important;
-      transform: scale(1.1) !important;
+      opacity: 0 !important; /* Inatoweka kabisa akibadilisha tab */
     }
 
     .lock-overlay {
@@ -199,10 +207,6 @@
     .unlock-btn:hover { background: #fff; }
     .unlock-btn:active { transform: scale(0.92); }
 
-    .photo-frame.unlocked .tracey-pic {
-      filter: blur(0px) grayscale(0%);
-      transform: scale(1);
-    }
     .photo-frame.unlocked .lock-overlay {
       opacity: 0; pointer-events: none;
     }
@@ -360,7 +364,8 @@
         
         <!-- PICHA YA TRACEY (Imefichwa kwa Code) -->
         <div class='photo-frame' id='tracey-frame' onclick="focusInput()">
-          <img alt='Tracey Laizer' class='tracey-pic' src='https://i.ibb.co/TDBmSKPD/Whats-App-Image-2026-12-08-at-15-28-53.jpg' oncontextmenu='return false;' ondragstart='return false;'/>
+          <!-- HAPA NIMEONDOA SRC HALISI NA KUWEKA DATA-SRC -->
+          <img alt='Tracey Laizer' class='tracey-pic' id='tracey-img' src='data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=' data-src='https://i.ibb.co/TDBmSKPD/Whats-App-Image-2026-12-08-at-15-28-53.jpg' oncontextmenu='return false;' ondragstart='return false;'/>
           
           <!-- SEHEMU YA CODE -->
           <div class='lock-overlay' id='tracey-lock'>
@@ -406,7 +411,6 @@
       <p class='invite-text' data-i18n="inviteText2">
         Ushiriki wako ni sehemu muhimu ya kufanikisha siku hii. Tunakukaribisha kwa mikono miwili kuwa sehemu ya safari hii ya furaha na mapenzi.
       </p>
-      <!-- HAPA NIMEWEKA data-i18n="inviteSignName" -->
       <div class='invite-sign'>
         <span data-i18n="inviteSign1">Kwa heshima na upendo,</span><br/>
         <b data-i18n="inviteSignName">Familia ya Henry Sangawe</b>
@@ -445,7 +449,6 @@
           </div>
         </div>
 
-        <!-- HAPA NIMEWEKA data-i18n="deadlineDate" -->
         <div class='deadline'>
           <svg fill='none' height='14' stroke='currentColor' stroke-width='2' viewBox='0 0 24 24' width='14'><circle cx='12' cy='12' r='10'/><polyline points='12 6 12 12 16 14'/></svg>
           <span data-i18n="deadlineLabel">Mwisho:</span> <strong data-i18n="deadlineDate">22 Desemba 2026</strong>
@@ -574,7 +577,7 @@
 
   <script>
     // ==========================================
-    // HAPTIC FEEDBACK (KUTETEMA KWA SIMU)
+    // HAPTIC FEEDBACK
     // ==========================================
     function vibrateDevice(ms = 50) {
       if ("vibrate" in navigator) {
@@ -601,13 +604,13 @@
         inviteText1: "Kwa upendo na heshima, Familia ya <strong>Henry Sangawe</strong> inapenda kuwaalika ndugu, jamaa, na marafiki kushirikiana nasi katika kufanikisha maandalizi ya harusi ya kijana wetu mpendwa <strong>Julius Sangawe</strong> na mchumba wake <strong>Tracey Laizer</strong>.",
         inviteText2: "Ushiriki wako ni sehemu muhimu ya kufanikisha siku hii. Tunakukaribisha kwa mikono miwili kuwa sehemu ya safari hii ya furaha na mapenzi.",
         inviteSign1: "Kwa heshima na upendo,",
-        inviteSignName: "Familia ya Henry Sangawe", // IMEONGezwa
+        inviteSignName: "Familia ya Henry Sangawe", 
         payEyebrow: "Tuma Zawadi",
         payTitle: "Mchango wa Upendo",
         phoneLabel: "Namba ya Simu",
         nameLabel: "Jina la Mpokeaji",
         deadlineLabel: "Mwisho:",
-        deadlineDate: "22 Desemba 2026", // IMEONGezwa
+        deadlineDate: "22 Desemba 2026", 
         howToTitle: "Jinsi ya Kuchangia",
         step1: "Gusa kisanduku cha namba hapo juu ili kunakili.",
         step2: "Nenda kwenye <strong>M-Pesa &#8594; Tuma Pesa</strong>.",
@@ -663,13 +666,13 @@
         inviteText1: "With love and respect, the family of <strong>Henry Sangawe</strong> invites relatives, friends, and well-wishers to join us in making preparations for the wedding of our beloved son <strong>Julius Sangawe</strong> and his bride <strong>Tracey Laizer</strong>.",
         inviteText2: "Your participation is a vital part of making this day a success. We welcome you with open arms to be part of this joyful and loving journey.",
         inviteSign1: "With respect and love,",
-        inviteSignName: "The Family of Henry Sangawe", // IMEONGezwa
+        inviteSignName: "The Family of Henry Sangawe",
         payEyebrow: "Send Gift",
         payTitle: "Love Contribution",
         phoneLabel: "Phone Number",
         nameLabel: "Recipient Name",
         deadlineLabel: "Deadline:",
-        deadlineDate: "22 December 2026", // IMEONGezwa
+        deadlineDate: "22 December 2026",
         howToTitle: "How to Contribute",
         step1: "Tap the number box above to copy.",
         step2: "Go to <strong>M-Pesa &#8594; Send Money</strong>.",
@@ -745,6 +748,11 @@
       vibrateDevice(30);
       setLanguage(currentLang === 'sw' ? 'en' : 'sw');
     }
+
+    // ==========================================
+    // ZUIA RIGHT CLICK KWENYE UKURASA MZIMA
+    // ==========================================
+    document.addEventListener('contextmenu', event => event.preventDefault());
 
     const VALID_CODES = [
       "A7B9C2D4", "E5F8G1H3", "J6K9L2M4", "N8P1Q3R5", "S7T9U2V4", "W6X8Y1Z3", "B4C7D9E2", "F5G8H1J3", "K6L9M2N4", "P8Q1R3S5",
@@ -875,11 +883,17 @@
     }
 
     function applyUnlock() {
+      const img = document.getElementById('tracey-img');
+      // HAPA NDIO TUNAINGIZA PICHA HALISI
+      img.src = img.getAttribute('data-src'); 
       document.getElementById('tracey-frame').classList.add('unlocked');
       document.getElementById('tracey-lock').style.display = 'none';
     }
 
     function lockImage() {
+      const img = document.getElementById('tracey-img');
+      // HAPA NDIO TUNAONDOA PICHA HALISI
+      img.src = 'data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs='; 
       document.getElementById('tracey-frame').classList.remove('unlocked');
       document.getElementById('tracey-lock').style.display = 'flex';
       document.getElementById('code-input').value = '';
@@ -1066,3 +1080,4 @@
   </script>
 </body>
 </html>
+```
