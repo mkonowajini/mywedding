@@ -11,7 +11,7 @@
   <!-- OPEN GRAPH TAGS (SHARE PREVIEW) -->
   <meta content='Harusi ya Julius & Tracey - 27.12.2026' property='og:title'/>
   <meta content='Tushirikiane kufanikisha maandalizi ya harusi yetu. Mchango wako wa upendo ni muhimu sana! Bonyeza kuona maelezo zaidi. 💍🥂' property='og:description'/>
-  <meta content='https://i.ibb.co/jZgXhNWJ/Whats-App-Image-2026-12-08-at-15-28-52-1.jpg' property='og:image'/>
+  <meta content='https://lh3.googleusercontent.com/d/1jevlBf6_ud0DKzFVKJcml8-aFZ2IceuB' property='og:image'/>
   <meta content='website' property='og:type'/>
   <meta content='Harusi ya Julius & Tracey' property='og:site_name'/>
 
@@ -19,7 +19,7 @@
   <meta content='summary_large_image' name='twitter:card'/>
   <meta content='Harusi ya Julius & Tracey - 27.12.2026' name='twitter:title'/>
   <meta content='Tushirikiane kufanikisha maandalizi ya harusi yetu. Mchango wako wa upendo ni muhimu sana! Bonyeza kuona maelezo zaidi. 💍🥂' name='twitter:description'/>
-  <meta content='https://i.ibb.co/jZgXhNWJ/Whats-App-Image-2026-12-08-at-15-28-52-1.jpg' name='twitter:image'/>
+  <meta content='https://lh3.googleusercontent.com/d/1jevlBf6_ud0DKzFVKJcml8-aFZ2IceuB' name='twitter:image'/>
   
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap');
@@ -395,12 +395,12 @@
       <div class='couple-photos reveal' style='transition-delay: 0.1s;'>
         <!-- PICHA YA JULIUS (Wazi) -->
         <div class='photo-frame'>
-          <img alt='Julius Sangawe' src='https://i.ibb.co/jZgXhNWJ/Whats-App-Image-2026-12-08-at-15-28-52-1.jpg' oncontextmenu='return false;' ondragstart='return false;'/>
+          <img alt='Julius Sangawe' src='https://lh3.googleusercontent.com/d/1jevlBf6_ud0DKzFVKJcml8-aFZ2IceuB' oncontextmenu='return false;' ondragstart='return false;'/>
         </div>
         
         <!-- PICHA YA TRACEY (Imefichwa kwa Code) -->
         <div class='photo-frame' id='tracey-frame' onclick="focusInput()">
-          <img alt='Tracey Laizer' class='tracey-pic' id='tracey-img' src='data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=' data-src='https://i.ibb.co/TDBmSKPD/Whats-App-Image-2026-12-08-at-15-28-53.jpg' oncontextmenu='return false;' ondragstart='return false;'/>
+          <img alt='Tracey Laizer' class='tracey-pic' id='tracey-img' src='data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=' data-src='https://lh3.googleusercontent.com/d/1CmBzMbmG9FXhVScdUZa0raqzyZOwAHsb' oncontextmenu='return false;' ondragstart='return false;'/>
           
           <!-- SEHEMU YA CODE -->
           <div class='lock-overlay' id='tracey-lock'>
@@ -836,12 +836,10 @@
       });
     }
 
-    // HAPA NIMEBADILISHA KUTOKA enableAlarm KUW A toggleAlarm
     function toggleAlarm() {
       const btn = document.getElementById('alarmBtn');
       
       if(isAlarmEnabled) {
-        // KAMA IMESHAWAKA, IZIME
         clearInterval(alarmInterval);
         alarmInterval = null;
         isAlarmEnabled = false;
@@ -850,7 +848,6 @@
         return;
       }
 
-      // KAMA IMEZIMWA, IWASHE
       const AudioContext = window.AudioContext || window.webkitAudioContext;
       if (!audioCtx) {
         audioCtx = new AudioContext();
@@ -865,7 +862,6 @@
       isAlarmEnabled = true;
       btn.classList.add('active');
 
-      // TEST MODE: Kila sekunde 5
       if (!alarmInterval) {
         alarmInterval = setInterval(() => {
           playAlarmBeep();
