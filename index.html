@@ -288,10 +288,11 @@
     .step-text { font-size: 0.95rem; color: var(--ink-muted); }
     .step-text strong { color: var(--wine); }
 
-    .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
-    .stat-box { background: #fff; border-radius: 16px; padding: 16px; text-align: center; box-shadow: var(--shadow-app); border: 1px solid var(--border); }
-    .stat-box b { display: block; font-family: var(--font-sans); font-size: 1.3rem; font-weight: 700; color: var(--wine); margin-bottom: 2px; }
-    .stat-box small { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-muted); font-weight: 600; }
+    /* HAPA NDIO NIMEFANYA MAREKEBISHO YA HESABU */
+    .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+    .stat-box { background: #fff; border-radius: 16px; padding: 16px 8px; text-align: center; box-shadow: var(--shadow-app); border: 1px solid var(--border); overflow: hidden; }
+    .stat-box b { display: block; font-family: var(--font-sans); font-size: clamp(0.95rem, 4.5vw, 1.25rem); font-weight: 700; color: var(--wine); margin-bottom: 4px; white-space: nowrap; letter-spacing: -0.5px; }
+    .stat-box small { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-muted); font-weight: 600; line-height: 1.2; }
 
     .progress-box { background: #fff; border-radius: 16px; padding: 24px; box-shadow: var(--shadow-app); border: 1px solid var(--border); }
     .progress-top { display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 0.85rem; font-weight: 600; }
@@ -871,7 +872,7 @@
     }
 
     // ==========================================
-    // CORE DATA - UPDATED WITH NEW PLEDGES
+    // CORE DATA
     // ==========================================
     const VALID_CODES = [
       "A7B9C2D4", "E5F8G1H3", "J6K9L2M4", "N8P1Q3R5", "S7T9U2V4", "W6X8Y1Z3", "B4C7D9E2", "F5G8H1J3", "K6L9M2N4", "P8Q1R3S5",
@@ -900,7 +901,7 @@
       { jina: "JMatouches Creatives",             kiasi: 150000, hali: "pledge" },
       { jina: "Innocent Kyra",                    kiasi: 100000, hali: "pledge" },
       { jina: "Eng. Hanc Shayo",                  kiasi: 100000, hali: "pledge" },
-      { jina: "Tweve Family",                    kiasi: 100000, hali: "pledge" },
+      { jina: "Philipo Tweve",                    kiasi: 100000, hali: "pledge" },
       { jina: "Anna Bosslady",                    kiasi: 100000, hali: "pledge" },
       { jina: "Johnson Khaleem",                  kiasi: 100000, hali: "pledge" },
       { jina: "Eng. Andrew Joakim",               kiasi: 50000,  hali: "pledge" },
